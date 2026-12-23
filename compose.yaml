@@ -1,0 +1,22 @@
+# Bouquinora derrière le tunnel Cloudflare existant « OCI_martylab » (même modèle que Kinora).
+# Aucun port publié sur l'hôte. Cible du tunnel : http://bouquinora:3000
+
+name: bouquinora
+
+services:
+  bouquinora:
+    build: .
+    image: bouquinora:latest
+    container_name: bouquinora
+    restart: unless-stopped
+    networks: [proxy]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+networks:
+  proxy:
+    external: true
+    # Réseau sur lequel tourne cloudflared (celui du projet ApexGrid).
+    name: apex-grid_default

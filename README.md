@@ -27,21 +27,39 @@ Pour essayer aussi les vrais catalogues : `$env:RESEAU=1; npm run e2e`.
 
 ## Publier
 
-`dist/` est un site statique qui fonctionne sur tout hébergement **HTTPS**, même dans un sous-dossier. HTTPS est obligatoire pour la caméra et l'installation. Exemple avec Cloudflare Pages (compte gratuit) :
+L'application est servie sur <https://bouquinora.martylab.fr> par un conteneur, derrière le tunnel `OCI_martylab`. La route du tunnel vise `http://bouquinora:3000`. Aucun port n'est ouvert et il n'y a pas de `.env`.
 
-```powershell
-npm run build
+Sur le serveur, la première fois :
+
+```bash
+cd /srv/docker
+git clone https://github.com/McFlymartinelo/Bouquinora.git
+cd Bouquinora
+docker compose up -d --build
+docker compose ps
 ```
 
-```powershell
-npx wrangler pages deploy dist --project-name bouquinora --branch main
-```
+`bouquinora` doit être « healthy ».
 
-**Choisissez l'adresse une fois pour toutes.** Les livres sont liés à l'adresse du site : si elle change, il faut faire une sauvegarde avant, puis la restaurer à la nouvelle adresse.
+| Problème | Que faire |
+| --- | --- |
+| La compilation s'arrête à `npm ci` | un téléchargement a échoué : relancer la même commande |
+| `network apex-grid_default not found` | chercher le réseau de `cloudflared` : `docker ps --format '{{.Names}} {{.Networks}}'` |
+| Erreur `502` | conteneur arrêté, ou absent du réseau de `cloudflared` |
+
+**Ne changez plus l'adresse ensuite.** Les livres sont liés à elle : si elle change, il faut faire une sauvegarde avant, puis la restaurer à la nouvelle adresse.
+
+Ne placez pas Cloudflare Access devant ce domaine : il gênerait l'installation et les mises à jour. Le site ne contient aucune donnée personnelle.
 
 ## Mettre à jour
 
-Relancez les deux commandes ci-dessus. Le téléphone télécharge la nouvelle version à l'ouverture suivante et l'utilise une fois l'application complètement fermée puis rouverte. Les livres ne sont pas touchés.
+```bash
+cd /srv/docker/Bouquinora
+git pull
+docker compose up -d --build
+```
+
+Le téléphone télécharge la nouvelle version à l'ouverture suivante et l'utilise une fois l'application complètement fermée puis rouverte. Les livres ne sont pas touchés.
 
 Pour changer la structure des données, ajoutez une étape à la fin de `UPGRADES` dans `src/lib/db.ts`, sans jamais modifier les étapes existantes. Une étape qui échoue est annulée en entier.
 

@@ -64,10 +64,10 @@ export async function audit(page: Page, label = '') {
   expect.soft(problems, label).toEqual([]);
 }
 
-/** Donne à la page sa propre adresse IP : le serveur limite les inscriptions par visiteur. */
+/** Donne à la page sa propre adresse IP : le serveur limite les inscriptions par visiteur. Seul notre serveur est visé : l'adresse de la BnF contient aussi /api/. */
 export async function visitor(page: Page) {
   const ip = `10.${[0, 0, 0].map(() => Math.floor(Math.random() * 250)).join('.')}`;
-  await page.route('**/api/**', (route) => route.continue({ headers: { ...route.request().headers(), 'cf-connecting-ip': ip } }));
+  await page.route(/^http:\/\/localhost(:\d+)?\/api\//, (route) => route.continue({ headers: { ...route.request().headers(), 'cf-connecting-ip': ip } }));
 }
 export const PASSWORD = 'trois mots faciles';
 export async function signUp(page: Page) {

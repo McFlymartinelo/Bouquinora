@@ -52,7 +52,7 @@ export function readBackup(text: string): Backup {
 }
 
 /** Ne garde que des valeurs attendues : le fichier a pu être modifié à la main. */
-function cleanBook(raw: unknown): SavedBook | null {
+export function cleanBook(raw: unknown): SavedBook | null {
   if (!raw || typeof raw !== 'object') return null;
   const b = raw as Record<string, unknown>;
   const text = (value: unknown) => (typeof value === 'string' ? value : '');

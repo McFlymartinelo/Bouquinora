@@ -1,13 +1,21 @@
 import { type DBSchema, type IDBPDatabase, type IDBPTransaction, openDB } from 'idb';
 import type { Book } from './book';
+import type { RemoteBook } from './merge';
+
+/** Dernière version commune au téléphone et au compte. `coverAt` : date de la couverture à ce moment-là. */
+export interface SyncRecord { id: string; rev: number; base: RemoteBook | null; coverAt: number | null }
+/** Compte dont les livres sont sur ce téléphone. `cursor` : dernier changement reçu. */
+export interface LocalAccount { id: string; email: string; cursor: number; syncedAt: number }
 
 export interface Schema extends DBSchema {
   books: { key: string; value: Book };
   covers: { key: string; value: Blob };
   /** changedAt : dernier changement ; backupAt : dernière sauvegarde ; reminderAt : rappel reporté jusque-là. */
   meta: { key: string; value: number };
+  sync: { key: string; value: SyncRecord };
+  account: { key: 'me'; value: LocalAccount };
 }
-type Upgrade = (db: IDBPDatabase<Schema>, tx: IDBPTransaction<Schema, ('books' | 'covers' | 'meta')[], 'versionchange'>) => void | Promise<void>;
+type Upgrade = (db: IDBPDatabase<Schema>, tx: IDBPTransaction<Schema, ('books' | 'covers' | 'meta' | 'sync' | 'account')[], 'versionchange'>) => void | Promise<void>;
 
 /**
  * Une étape par version, jouées dans l'ordre depuis la version du téléphone.
@@ -19,6 +27,10 @@ export const UPGRADES: Upgrade[] = [
     db.createObjectStore('books', { keyPath: 'id' });
     db.createObjectStore('covers');
     db.createObjectStore('meta');
+  },
+  (db) => {
+    db.createObjectStore('sync', { keyPath: 'id' });
+    db.createObjectStore('account');
   },
 ];
 

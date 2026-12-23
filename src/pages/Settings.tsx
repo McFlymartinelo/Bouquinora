@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link, useLocation } from 'react-router';
 import { BackupError, type Backup, createBackup, type ImportPlan, planImport, readBackup } from '../lib/backup';
 import { formatTime, plural, today } from '../lib/book';
 import { library, markBackup, restore, useLibrary } from '../lib/store';
 import { setTheme, THEMES, useTheme } from '../theme';
+import { AccountCard } from './Account';
 import { Icon } from '../ui/Icon';
 import { useBack, usePanel } from '../ui/navigation';
 import { BackBar, Button, ButtonLink } from '../ui/parts';
@@ -13,6 +15,7 @@ export function Settings() {
   const [pending, setPending] = useState<Pending>();
   const [done, setDone] = useState('');
   const panel = usePanel('restaurer');
+  const message = (useLocation().state as { message?: string } | null)?.message;
   if (panel.open && pending) return <Review {...pending} onDone={(message) => {
     setDone(message);
     panel.hide();
@@ -20,6 +23,8 @@ export function Settings() {
   return (
     <main className="page">
       <h1 className="title">Réglages</h1>
+      {message && <p role="status" className="notice"><Icon name="lus" />{message}</p>}
+      <AccountCard />
       <BackupCard done={done} onRead={(next) => {
         setDone('');
         setPending(next);
@@ -28,7 +33,8 @@ export function Settings() {
       <ThemePicker />
       <section className="card">
         <h2 className="section-title">À propos</h2>
-        <p>Bouquinora garde vos livres, vos notes et vos commentaires sur ce téléphone. Seule la recherche de nouveaux livres passe par internet.</p>
+        <p>Bouquinora garde vos livres, vos notes et vos commentaires sur ce téléphone. Avec un compte, une copie est aussi gardée en ligne.</p>
+        <p className="soft"><Link to="/confidentialite">Ce que devient ce que j’écris</Link></p>
         <p className="soft">Les informations et les couvertures viennent du <a href="https://catalogue.bnf.fr" target="_blank" rel="noreferrer">catalogue de la BnF</a> (Licence
           Ouverte) et d’<a href="https://openlibrary.org" target="_blank" rel="noreferrer">Open Library</a>.</p>
       </section>
@@ -88,7 +94,7 @@ function BackupCard({ done, onRead }: { done: string; onRead: (pending: Pending)
       {error && <p role="alert" className="notice problem"><Icon name="info" />{error}</p>}
       <section className="card">
         <h2 className="section-title">Mettre mes livres à l’abri</h2>
-        <p>Une copie permet de tout retrouver si vous changez de téléphone. Notes, commentaires et photos sont compris.</p>
+        <p>Une copie dans un fichier permet de tout retrouver, même sans compte. Notes, commentaires et photos sont compris.</p>
         <p className="soft">{backupAt ? `Dernière copie : ${formatTime(backupAt)}` : 'Aucune copie pour le moment'}</p>
         <Button icon="save" disabled={busy || !books.length} onClick={() => void save()}>
           {books.length > 1 ? `Sauvegarder mes ${plural(books.length, 'livre')}` : 'Sauvegarder mes livres'}</Button>

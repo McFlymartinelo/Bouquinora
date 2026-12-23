@@ -63,3 +63,27 @@ export async function audit(page: Page, label = '') {
   });
   expect.soft(problems, label).toEqual([]);
 }
+
+/** Donne à la page sa propre adresse IP : le serveur limite les inscriptions par visiteur. */
+export async function visitor(page: Page) {
+  const ip = `10.${[0, 0, 0].map(() => Math.floor(Math.random() * 250)).join('.')}`;
+  await page.route('**/api/**', (route) => route.continue({ headers: { ...route.request().headers(), 'cf-connecting-ip': ip } }));
+}
+export const PASSWORD = 'trois mots faciles';
+export async function signUp(page: Page) {
+  const email = `essai-${crypto.randomUUID()}@exemple.fr`;
+  await page.goto('./#/reglages');
+  await page.getByRole('link', { name: 'Créer un compte' }).click();
+  await page.getByLabel('Adresse e-mail').fill(email);
+  await page.getByLabel('Mot de passe', { exact: true }).fill(PASSWORD);
+  await page.getByRole('button', { name: 'Créer mon compte' }).click();
+  await expect(page.getByText('Votre compte est créé.')).toBeVisible();
+  await expect(page.getByText(/Vos livres sont dans votre compte/)).toBeVisible();
+  return email;
+}
+export async function logIn(page: Page, email: string, password = PASSWORD) {
+  await page.goto('./#/compte/connexion');
+  await page.getByLabel('Adresse e-mail').fill(email);
+  await page.getByLabel('Mot de passe', { exact: true }).fill(password);
+  await page.getByRole('button', { name: 'Se connecter' }).click();
+}

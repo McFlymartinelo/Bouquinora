@@ -1,5 +1,7 @@
 import { createHashRouter, Link, NavLink, Outlet, RouterProvider, ScrollRestoration, useLocation } from 'react-router';
+import { useAccount } from './lib/account';
 import { useLibrary } from './lib/store';
+import { AccountPage, ForgotPage, LoginPage, PrivacyPage, ResetPage, SignUpPage } from './pages/Account';
 import { ChoicePage, IsbnPage, ManualPage, SearchPage } from './pages/Add';
 import { BookPage, EditPage } from './pages/BookPage';
 import { Home } from './pages/Home';
@@ -13,6 +15,7 @@ import { Button, Message, Sheet } from './ui/parts';
 function Layout() {
   const { status, saveFailed } = useLibrary();
   const { pathname } = useLocation();
+  const { sync } = useAccount();
   const add = usePanel('ajouter');
   if (status === 'loading') return <p role="status" className="opening">Ouverture de vos livres…</p>;
   if (status === 'error')
@@ -20,10 +23,11 @@ function Layout() {
       <main className="page"><Message icon="info" title="Vos livres ne s’ouvrent pas" actions={<Button onClick={() => location.reload()}>Réessayer</Button>}>
         <p>Fermez toutes les fenêtres de Bouquinora, puis rouvrez l’application. Ne la désinstallez pas : vos livres seraient effacés.</p></Message></main>
     );
-  const busy = pathname.startsWith('/ajouter') || pathname.endsWith('/modifier');
+  const busy = pathname.startsWith('/ajouter') || pathname.endsWith('/modifier') || pathname.startsWith('/compte') || pathname === '/confidentialite';
   return (
     <>
       {saveFailed && <p role="alert" className="failure">Le dernier changement n’a pas été enregistré. Libérez un peu de place sur le téléphone, puis recommencez.</p>}
+      {sync === 'expired' && pathname === '/' && <p className="notice problem"><Icon name="info" /><span>Votre compte est déconnecté. <Link to="/compte/connexion">Se reconnecter</Link></span></p>}
       <Outlet />
       {!busy && (
         <nav className="nav" aria-label="Menu">
@@ -68,6 +72,12 @@ const router = createHashRouter([{
     { path: '/ajouter/choix', element: <ChoicePage /> },
     { path: '/ajouter/manuel', element: <ManualPage /> },
     { path: '/reglages', element: <Settings /> },
+    { path: '/compte', element: <AccountPage /> },
+    { path: '/compte/creer', element: <SignUpPage /> },
+    { path: '/compte/connexion', element: <LoginPage /> },
+    { path: '/compte/oublie', element: <ForgotPage /> },
+    { path: '/compte/nouveau', element: <ResetPage /> },
+    { path: '/confidentialite', element: <PrivacyPage /> },
     { path: '*', element: <Home /> },
   ],
 }]);

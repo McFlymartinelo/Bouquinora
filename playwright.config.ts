@@ -1,7 +1,12 @@
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { defineConfig } from '@playwright/test';
 
 /** `ADRESSE` vise un serveur déjà lancé, par exemple le conteneur. */
 const address = process.env.ADRESSE;
+// Base jetable, partagée avec les essais qui lancent une commande du serveur.
+process.env.E2E_DATA ??= fs.mkdtempSync(path.join(os.tmpdir(), 'bouquinora-e2e-'));
 
 /** Essaie la version compilée dans le Chrome de l'ordinateur : lancer `npm run build` avant. */
 export default defineConfig({
@@ -15,5 +20,5 @@ export default defineConfig({
     // Largeur et hauteur du OnePlus Nord 4 dans Chrome, à peu près.
     viewport: { width: 412, height: 860 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2, trace: 'retain-on-failure',
   },
-  webServer: address ? undefined : { command: 'npx vite preview --port 4188 --strictPort', url: 'http://localhost:4188', reuseExistingServer: false },
+  webServer: address ? undefined : { command: 'node server/index.ts', url: 'http://localhost:4188/api/status', env: { PORT: '4188', DATA_DIR: process.env.E2E_DATA, PUBLIC_URL: 'http://localhost:4188' }, reuseExistingServer: false },
 });

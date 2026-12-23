@@ -23,10 +23,13 @@ export default defineConfig({
           icon('icon-maskable', 512, 'maskable'), icon('icon-monochrome', 512, 'monochrome')],
       },
       workbox: {
+        navigateFallbackDenylist: [/\/api\//],
         globPatterns: ['**/*.{html,js,css,svg,ttf,wasm}', 'icones/*.png'],
         maximumFileSizeToCacheInBytes: 3_000_000,
       },
     }),
   ],
+  // `npm run dev` et `npm start` dans deux fenêtres.
+  server: { proxy: { '/api': 'http://127.0.0.1:3000' } },
   test: { environment: 'jsdom', include: ['tests/**/*.test.ts'] },
 });

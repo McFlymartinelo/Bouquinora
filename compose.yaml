@@ -9,14 +9,26 @@ services:
     image: bouquinora:latest
     container_name: bouquinora
     restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      PUBLIC_URL: https://bouquinora.martylab.fr
+    volumes:
+      - bouquinora-data:/data
     networks: [proxy]
     read_only: true
     tmpfs: [/tmp]
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
+    init: true
 
 networks:
   proxy:
     external: true
     # Réseau sur lequel tourne cloudflared (celui du projet ApexGrid).
     name: apex-grid_default
+
+volumes:
+  # Comptes et livres. « docker compose down -v » les effacerait.
+  bouquinora-data:

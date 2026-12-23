@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router';
+import { useAccount } from '../lib/account';
 import { plural, SHELF_LABEL, SHELVES } from '../lib/book';
 import { searchBooks, sortBooks } from '../lib/search';
 import { needsBackup, snoozeReminder, useLibrary } from '../lib/store';
@@ -10,6 +11,7 @@ import { BookRow, ButtonLink, Cover, Logo } from '../ui/parts';
 export function Home() {
   const library = useLibrary();
   const { books } = library;
+  const { account } = useAccount();
   const [params] = useSearchParams();
   const url = params.get('q') ?? '';
   const [query, setQuery] = useState(url);
@@ -42,6 +44,7 @@ export function Home() {
           <p>Prenez un livre près de vous et scannez le code-barres au dos.</p>
           <div className="stack actions">
             <ButtonLink to="/ajouter/scanner" icon="scan">Ajouter mon premier livre</ButtonLink>
+            {!account && <ButtonLink to="/compte/connexion" look="alt">J’ai déjà un compte</ButtonLink>}
             <ButtonLink to="/reglages" look="text" icon="load">J’ai déjà une sauvegarde</ButtonLink>
           </div>
         </div>
@@ -69,7 +72,7 @@ export function Home() {
         </>
       ) : (
         <>
-          {needsBackup(library) && (
+          {needsBackup({ ...library, backupAt: Math.max(library.backupAt, account?.syncedAt ?? 0) }) && (
             <div className="reminder">
               <Icon name="info" />
               <p><b>Pensez à sauvegarder vos livres</b><Link to="/reglages">Sauvegarder</Link></p>

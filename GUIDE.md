@@ -23,8 +23,18 @@ Le livre n'a pas de code-barres ? Touchez **Chercher un livre** et écrivez son 
 
 Écrivez un bout du titre ou de l'auteur en haut de **Mes livres**. Les accents et les majuscules ne comptent pas.
 
-## Mettre vos livres à l'abri
+## Garder vos livres en ligne
+
+Avec un compte, vous retrouvez vos livres si vous changez de téléphone. Ce n'est pas obligatoire.
+
+1. Touchez **Réglages**, puis **Créer un compte**.
+2. Écrivez votre adresse e-mail et un mot de passe. Trois mots à la suite conviennent très bien.
+3. Touchez **Créer mon compte**. C'est fini : tout se met à jour tout seul.
+
+Sur un nouveau téléphone, installez Bouquinora et touchez **J'ai déjà un compte**.
+
+## Sans compte
 
 Une fois par mois, touchez **Réglages**, puis **Sauvegarder mes livres**. Le fichier va dans les **Téléchargements** du téléphone. Envoyez-le à un proche ou copiez-le ailleurs : s'il reste seulement sur le téléphone, il sera perdu avec lui.
 
-**Ne désinstallez pas l'application et n'effacez pas les données de Chrome sans avoir fait une sauvegarde.**
+**Sans compte ni sauvegarde, ne désinstallez pas l'application et n'effacez pas les données de Chrome : vos livres seraient perdus.**

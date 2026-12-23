@@ -44,10 +44,15 @@ export async function reload() {
 const replace = (book: Book) =>
   publish({ books: [...state.books.filter((b) => b.id !== book.id), book], changedAt: book.updatedAt });
 
+const watchers = new Set<() => void>();
+/** Appelé après chaque changement fait sur ce téléphone. */
+export const onChange = (watch: () => void) => void watchers.add(watch);
+
 async function guard<T>(work: () => Promise<T>): Promise<T> {
   try {
     const result = await work();
     if (state.saveFailed) publish({ saveFailed: false });
+    watchers.forEach((watch) => watch());
     return result;
   } catch (error) {
     publish({ saveFailed: true });

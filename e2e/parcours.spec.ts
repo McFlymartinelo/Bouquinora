@@ -58,6 +58,7 @@ test('ISBN tapé, doublons et livre introuvable', async ({ page }) => {
   await expect(page.getByRole('alert')).toContainText('Ce numéro contient une erreur');
   await search('978-2-226-25701-7');
   await page.getByRole('button', { name: /^À lire/ }).click();
+  await expect(page.getByText('Livre ajouté à votre bibliothèque')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Sapiens' })).toBeVisible();
 
   // Même ISBN : la fiche s'ouvre, rien n'est créé.

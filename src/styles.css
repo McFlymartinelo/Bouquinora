@@ -45,6 +45,7 @@ small { font-size: 1rem; line-height: 1.4; display: block; }
 .button.text { color: var(--act); min-height: 48px; }
 .button.danger { color: var(--en-cours); }
 .button.alt.danger { border-color: var(--en-cours); }
+.button.main.danger { background: var(--en-cours); color: var(--card); }
 .button.alt:active, .button.text:active { background: var(--sep); }
 .button.busy { opacity: .55; }
 .button input[type='file'] { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; }
@@ -203,3 +204,6 @@ dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 20px; } dt { color
 .torch { background: #1B1613; color: #F5EBDA; border-color: #F5EBDA; }
 .camera :focus-visible { outline-color: #F0B04A; }
 .scan-help { background: var(--bg); padding: 22px 24px calc(20px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 10px; }
+
+.address { font-weight: 700; overflow-wrap: anywhere; }
+.hint { margin-bottom: 8px; }

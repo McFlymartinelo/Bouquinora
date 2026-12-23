@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import { expect, test } from '@playwright/test';
-import { addByHand, audit, catalogues } from './outils';
+import { addByHand, audit, catalogues, signUp, visitor } from './outils';
 
 const DIR = process.env.CAPTURES;
 const COPY = process.env.COPIE;
@@ -20,7 +20,7 @@ for (const theme of ['librairie', 'bois', 'page', 'lavande'])
       }, [theme, size]);
       const see = async (name: string) => {
         await page.waitForTimeout(250);
-        if (DIR) await page.screenshot({ path: `${DIR}/${theme}-${mode}-${name}.png`, fullPage: ['fiche', 'reglages', 'restaurer', 'manuel'].includes(name) });
+        if (DIR) await page.screenshot({ path: `${DIR}/${theme}-${mode}-${name}.png`, fullPage: ['fiche', 'reglages', 'restaurer', 'manuel', 'creer', 'connexion', 'reglages-compte', 'compte', 'confidentialite'].includes(name) });
         await audit(page, name);
       };
       await page.goto('./');
@@ -50,6 +50,24 @@ for (const theme of ['librairie', 'bois', 'page', 'lavande'])
       await page.goto('./#/etagere/en-cours');
       await page.goto('./#/reglages');
       await see('reglages');
+      for (const [name, url] of [['creer', 'compte/creer'], ['connexion', 'compte/connexion'], ['oublie', 'compte/oublie'], ['nouveau', 'compte/nouveau?code=x'], ['confidentialite', 'confidentialite']]) {
+        await page.goto(`./#/${url}`);
+        await see(name!);
+      }
+      await visitor(page);
+      await page.goto('./#/compte/creer');
+      await page.getByRole('button', { name: 'Créer mon compte' }).click();
+      await expect(page.getByRole('alert')).toBeVisible();
+      await see('erreur');
+      await signUp(page);
+      await see('reglages-compte');
+      await page.getByRole('link', { name: 'Gérer mon compte' }).click();
+      await see('compte');
+      await page.getByRole('button', { name: 'Se déconnecter' }).click();
+      await see('deconnexion');
+      await page.goBack();
+      await page.getByRole('button', { name: 'Supprimer mon compte' }).click();
+      await see('supprimer-compte');
       await page.goto('./#/ajouter/chercher?q=sapiens');
       await expect(page.locator('.list')).toBeVisible();
       await see('chercher');

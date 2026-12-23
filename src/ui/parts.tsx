@@ -3,16 +3,24 @@ import { Link } from 'react-router';
 import { type Book, type BookInfo, SHELF_LABEL, SHELVES, type Shelf, STATUS_LABEL } from '../lib/book';
 import { useCover } from '../lib/store';
 import logoDark from '../assets/logos/bouquinora-logo-horizontal-fond-sombre.svg';
+import logoWhite from '../assets/logos/bouquinora-logo-horizontal-blanc.svg';
 import logo from '../assets/logos/bouquinora-logo-horizontal.svg';
+import { useTheme } from '../theme';
+import { Stage } from './Decor';
 import { Icon, type IconName, Star } from './Icon';
 import { useBack } from './navigation';
 
-export const Logo = () => (
-  <picture className="logo">
-    <source srcSet={logoDark} media="(prefers-color-scheme: dark)" />
-    <img src={logo} alt="Bouquinora" width={167} height={32} />
-  </picture>
-);
+export function Logo() {
+  const theme = useTheme();
+  // Ces ambiances ont un fond foncé même en plein jour.
+  const only = theme === 'salon' ? logoDark : theme === 'format' || theme === 'fichier' ? logoWhite : null;
+  return (
+    <picture className="logo">
+      {!only && <source srcSet={logoDark} media="(prefers-color-scheme: dark)" />}
+      <img src={only ?? logo} alt="Bouquinora" width={167} height={32} />
+    </picture>
+  );
+}
 
 type Look = 'main' | 'alt' | 'text';
 export const Button = ({ look = 'main', icon, danger, children, ...props }:
@@ -160,17 +168,18 @@ export const ShelfButtons = ({ onPick, disabled }: { onPick: (shelf: Shelf) => v
     ))}
   </div>
 );
-export const ShelfSwitch = ({ value, onChange }: { value: Shelf; onChange: (shelf: Shelf) => void }) => (
-  <fieldset className="switch">
+export const ShelfSwitch = ({ value, onChange }: { value: Shelf; onChange: (shelf: Shelf) => void }) => {
+  const garden = useTheme() === 'jardin';
+  return <fieldset className="switch on-shelf">
     <legend className="section-title">Étagère</legend>
     {[SHELVES[1], SHELVES[0], SHELVES[2]].map((shelf) => (
       <label key={shelf} className={shelf}>
         <input type="radio" name="shelf" checked={value === shelf} onChange={() => onChange(shelf)} />
-        <Icon name={shelf} size={20} />{STATUS_LABEL[shelf]}
+        {garden ? <Stage shelf={shelf} /> : <Icon name={shelf} size={20} />}{STATUS_LABEL[shelf]}
       </label>
     ))}
-  </fieldset>
-);
+  </fieldset>;
+};
 
 export const BookRow = ({ book }: { book: Book }) => (
   <Link className="row" to={`/livre/${book.id}`}>

@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router';
 import { useAccount } from '../lib/account';
-import { plural, SHELF_LABEL, SHELVES } from '../lib/book';
-import { searchBooks, sortBooks } from '../lib/search';
+import { plural } from '../lib/book';
+import { searchBooks } from '../lib/search';
 import { needsBackup, snoozeReminder, useLibrary } from '../lib/store';
 import { Icon } from '../ui/Icon';
 import { useBack } from '../ui/navigation';
-import { BookRow, ButtonLink, Cover, Logo } from '../ui/parts';
+import { BookRow, ButtonLink, Logo } from '../ui/parts';
+import { Shelves } from '../ui/Shelves';
 
 export function Home() {
   const library = useLibrary();
@@ -36,7 +37,7 @@ export function Home() {
 
   if (!books.length)
     return (
-      <main className="page">
+      <main className="page home">
         <Logo />
         <div className="message">
           <span className="message-icon"><Icon name="shelf" size={40} /></span>
@@ -53,7 +54,7 @@ export function Home() {
 
   const found = searchBooks(books, query);
   return (
-    <main className="page">
+    <main className="page home">
       <h1 className="hidden">Mes livres</h1>
       <Logo />
       <div className="search">
@@ -79,25 +80,7 @@ export function Home() {
               <button type="button" aria-label="Me le rappeler plus tard" onClick={() => void snoozeReminder()}><Icon name="close" /></button>
             </div>
           )}
-          {SHELVES.map((shelf) => {
-            const mine = sortBooks(books.filter((book) => book.shelf === shelf), 'ajout');
-            return (
-              <section key={shelf} className="shelf" aria-labelledby={`shelf-${shelf}`}>
-                <Link to={`/etagere/${shelf}`} className={`shelf-head ${shelf}`}>
-                  <Icon name={shelf} /><h2 id={`shelf-${shelf}`}>{SHELF_LABEL[shelf]}</h2>
-                  <span className="soft count">{plural(mine.length, 'livre')}<Icon name="next" size={18} /></span>
-                </Link>
-                {mine.length ? (
-                  <ul className="covers">
-                    {mine.slice(0, 12).map((book) => (
-                      <li key={book.id}><Link to={`/livre/${book.id}`}><Cover book={book} /><span className="hidden">{[book.title, ...book.authors].join(', ')}</span></Link></li>
-                    ))}
-                  </ul>
-                ) : <p className="soft empty">Aucun livre ici pour le moment.</p>}
-                <div className="plank" />
-              </section>
-            );
-          })}
+          <Shelves books={books} />
         </>
       )}
     </main>

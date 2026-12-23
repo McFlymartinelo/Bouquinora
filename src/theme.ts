@@ -7,16 +7,25 @@ export const THEMES = [
   { id: 'page', label: 'Page blanche', hint: 'Simple et net' },
   { id: 'lavande', label: 'Lavande', hint: 'Doux et arrondi' },
 ] as const;
-export type Theme = (typeof THEMES)[number]['id'];
+/** Ambiances : en plus des couleurs, elles changent les formes et la façon de montrer les livres. */
+export const SCENES = [
+  { id: 'salon', label: 'Le salon', hint: 'Une vraie bibliothèque' },
+  { id: 'format', label: 'Grand format', hint: 'De grandes couleurs' },
+  { id: 'fichier', label: 'Le fichier', hint: 'Fiches et tampons' },
+  { id: 'jardin', label: 'Le jardin', hint: 'Une fleur par livre lu' },
+] as const;
+export type Scene = (typeof SCENES)[number]['id'];
+export type Theme = (typeof THEMES)[number]['id'] | Scene;
 
 const KEY = 'bouquinora-theme';
 const root = document.documentElement;
 const listeners = new Set<() => void>();
-const current = (): Theme => THEMES.find((t) => t.id === root.dataset.theme)?.id ?? 'librairie';
+const current = (): Theme => [...THEMES, ...SCENES].find((t) => t.id === root.dataset.theme)?.id ?? 'librairie';
 
 /** Accorde la barre du téléphone au fond de l'écran. */
 function paintBar() {
-  const color = getComputedStyle(root).getPropertyValue('--bg').trim();
+  const style = getComputedStyle(root);
+  const color = (style.getPropertyValue('--barre') || style.getPropertyValue('--bg')).trim();
   if (color) document.querySelector('meta[name="theme-color"]')?.setAttribute('content', color);
 }
 

@@ -3,7 +3,8 @@ import { Link, useLocation } from 'react-router';
 import { BackupError, type Backup, createBackup, type ImportPlan, planImport, readBackup } from '../lib/backup';
 import { formatTime, plural, today } from '../lib/book';
 import { library, markBackup, restore, useLibrary } from '../lib/store';
-import { setTheme, THEMES, useTheme } from '../theme';
+import { SCENES, setTheme, THEMES, useTheme } from '../theme';
+import { ScenePreview } from '../ui/Decor';
 import { AccountCard } from './Account';
 import { Icon } from '../ui/Icon';
 import { useBack, usePanel } from '../ui/navigation';
@@ -152,8 +153,19 @@ function ThemePicker() {
   const theme = useTheme();
   return (
     <fieldset className="card themes">
-      <legend className="section-title">Couleurs</legend>
+      <legend className="section-title">Thème</legend>
       <p className="soft">Touchez un thème pour l’essayer. Il passe en sombre quand le téléphone est en mode sombre.</p>
+      <h3 className="label">Ambiances</h3>
+      <div className="theme-grid">
+        {SCENES.map(({ id, label, hint }) => (
+          <label key={id}>
+            <ScenePreview scene={id} />
+            <span className="theme-name"><input type="radio" name="theme" checked={theme === id} onChange={() => setTheme(id)} aria-describedby={`hint-${id}`} />{label}</span>
+            <small id={`hint-${id}`}>{hint}</small>
+          </label>
+        ))}
+      </div>
+      <h3 className="label">Couleurs simples</h3>
       <div className="theme-grid">
         {THEMES.map(({ id, label, hint }) => (
           <label key={id}>

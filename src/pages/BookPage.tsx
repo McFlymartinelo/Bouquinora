@@ -1,11 +1,14 @@
-import { useState } from 'react';
+import { type CSSProperties, useState } from 'react';
 import { useLocation, useParams } from 'react-router';
 import { type Book, formatTime, plural, type Shelf, today } from '../lib/book';
+import { useHue } from '../lib/hue';
 import { deleteBook, updateBook, useBook, useCover } from '../lib/store';
+import { useTheme } from '../theme';
+import { BookHero } from '../ui/BookHero';
 import { BookForm } from '../ui/BookForm';
 import { Icon } from '../ui/Icon';
 import { useBack, usePanel } from '../ui/navigation';
-import { BackBar, Button, ButtonLink, Comment, Cover, Message, Rating, Sheet, ShelfSwitch } from '../ui/parts';
+import { BackBar, Button, ButtonLink, Comment, Message, Rating, Sheet, ShelfSwitch } from '../ui/parts';
 
 const Missing = () => (
   <main className="page"><Message icon="shelf" title="Ce livre n’est plus ici" actions={<ButtonLink to="/" replace>Voir mes livres</ButtonLink>}>
@@ -22,6 +25,8 @@ function Details({ book }: { book: Book }) {
   const remove = usePanel('supprimer');
   const back = useBack();
   const added = Boolean((useLocation().state as { added?: boolean } | null)?.added);
+  const theme = useTheme();
+  const hue = useHue(useCover(book), book.title);
   const [deleting, setDeleting] = useState(false);
   // Une écriture refusée est signalée en haut de l'écran.
   const save = (patch: Partial<Book>) => void updateBook(book.id, patch).catch(console.error);
@@ -32,15 +37,16 @@ function Details({ book }: { book: Book }) {
     if (finished) finish.show();
   }
 
+  const shelfSwitch = <ShelfSwitch value={book.shelf} onChange={move} />;
   return (
-    <main className="page">
+    <main className="page fiche" style={{ '--teinte': hue } as CSSProperties}>
       <BackBar />
+      {/* Dans le fichier, les étagères sont les onglets de la fiche. */}
+      {theme === 'fichier' && shelfSwitch}
+      <div className="sheet-of-paper">
       {added && <p role="status" className="saved"><Icon name="lus" size={18} />Livre ajouté à votre bibliothèque</p>}
-      <div className="hero">
-        <Cover book={book} />
-        <div><h1 className="title">{book.title}</h1><p className="soft">{book.authors.join(', ')}</p></div>
-      </div>
-      <ShelfSwitch value={book.shelf} onChange={move} />
+      <BookHero book={book} />
+      {theme !== 'fichier' && shelfSwitch}
       <Rating name="note" value={book.rating} onChange={(rating) => save({ rating })} />
       <Comment value={book.comment} onSave={(comment) => updateBook(book.id, { comment })} />
 
@@ -74,6 +80,7 @@ function Details({ book }: { book: Book }) {
         <ButtonLink to={`/livre/${book.id}/modifier`} look="alt" icon="pen">Modifier les informations</ButtonLink>
         <Button look="text" icon="trash" danger onClick={remove.show}>Supprimer ce livre</Button>
       </section>
+      </div>
 
       {finish.open && (
         <Sheet title="Livre terminé !" onClose={finish.hide}>

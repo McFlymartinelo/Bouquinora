@@ -72,3 +72,67 @@
     --act: #C9B0FF; --act-press: #DDCCFF; --on: #24104A; --star: #F0B04A;
   }
 }
+
+/* Les quatre ambiances changent aussi les formes et les décors : voir ambiances.css.
+   --barre : couleur de la barre du téléphone quand elle diffère du fond. */
+
+/* Le salon : mur vert, bibliothèque en bois et lampe allumée. Toujours sombre, plus encore la nuit. */
+[data-theme='salon'] {
+  color-scheme: dark;
+  --bg: #1D4A3C; --card: #173D31; --sep: #265747; --line: #8FB5A3; --ink: #FBF4E6; --soft: #D9E5DA;
+  --act: #F0C76E; --act-press: #FFE0A0; --on: #2B1A08; --star: #F0B04A; --rayon: 8px;
+  --a-lire: #F6CE85; --a-lire-fond: #3F3015; --en-cours: #F9BFA8; --en-cours-fond: #47281C; --lus: #B9E0CB; --lus-fond: #0F2E24;
+  --motif: #28604E; --bois: #A9683A; --bois-clair: #C98B50; --bois-ombre: #7F4B24; --niche: #3A1F10; --plaque: transparent;
+  --papier: #FBF4E6; --encre: #2B211A; --encre-douce: #65564A;
+}
+@media (prefers-color-scheme: dark) {
+  [data-theme='salon'] {
+    --bg: #10271F; --card: #0B1C16; --sep: #1C3C31; --line: #7C9E8E;
+    --motif: #17372C; --bois: #744621; --bois-clair: #9A6437; --bois-ombre: #512E14; --niche: #22110A; --plaque: transparent;
+    --papier: #2E241C; --encre: #F5EBDA; --encre-douce: #C9BAA7;
+  }
+}
+
+/* Grand format : de grands aplats, et la fiche prend la couleur du livre. */
+[data-theme='format'] {
+  --bg: #FFFFFF; --card: #F0F2FF; --sep: #DDE2FA; --line: #6B70A0; --ink: #14163A; --soft: #4B4F75;
+  --act: #2340C7; --act-press: #182E94; --on: #FFFFFF; --star: #B0590B; --rayon: 26px; --barre: #2340C7; --plaque: transparent;
+  --bande-1: #2340C7; --bande-2: #FFB9CF; --bande-3: #FFC93C; --bande-encre: #14163A;
+}
+@media (prefers-color-scheme: dark) {
+  [data-theme='format'] {
+    --bg: #0E1030; --card: #1B1E4A; --sep: #2A2E66; --line: #8A90CC; --ink: #FFFFFF; --soft: #C9CDF2;
+    --act: #FFC93C; --act-press: #FFDB7D; --on: #14163A; --star: #FFC93C; --barre: #1A2C85; --plaque: transparent;
+    --bande-1: #1A2C85; --bande-2: #7A2449; --bande-3: #6A4A00; --bande-encre: #FFFFFF;
+  }
+}
+
+/* Le fichier : fiches cartonnées, onglets et tampons, dans un meuble bleu pétrole. */
+[data-theme='fichier'] {
+  --bg: #FCFCF9; --card: #EFF4F7; --sep: #D5E3EC; --line: #6B7A8A; --ink: #1E2430; --soft: #4A5262;
+  --act: #1F5565; --act-press: #153E4A; --on: #FFFFFF; --star: #C2261F; --rayon: 6px; --barre: #2B5A66; --plaque: transparent;
+  --meuble: #2B5A66; --meuble-ombre: #17363E; --tampon: #C2261F; --marge: #E58A84; --regle: #A9C9DE; --stylo: #1D3FA0;
+  --onglet-1: #F6C945; --onglet-2: #F4A08E; --onglet-3: #9CCBEA;
+}
+@media (prefers-color-scheme: dark) {
+  [data-theme='fichier'] {
+    --bg: #1D2329; --card: #293139; --sep: #37424C; --line: #8794A1; --ink: #EEF1F4; --soft: #B9C2CC;
+    --act: #8FCBDB; --act-press: #B8E0EA; --on: #0E2229; --star: #FF8B80; --barre: #11282F; --plaque: transparent;
+    --meuble: #11282F; --meuble-ombre: #0A1A1F; --tampon: #FF8B80; --marge: #8A4A47; --regle: #3E5361; --stylo: #A9C2FF;
+    --onglet-1: #D9AE30; --onglet-2: #D98573; --onglet-3: #7DAFD0;
+  }
+}
+
+/* Le jardin : des graines à lire, des pousses en cours, une fleur par livre lu. */
+[data-theme='jardin'] {
+  --bg: #E3F5CF; --card: #FFFFFF; --sep: #CDE8B4; --line: #5E7F55; --ink: #14352A; --soft: #3E5A4E;
+  --act: #1F6B3D; --act-press: #164E2C; --on: #FFFFFF; --star: #D93A2B; --rayon: 20px; --barre: #BFE6F7; --plaque: transparent;
+  --ciel: #BFE6F7; --colline: #8FCB6B; --pre: #5DAE57; --soleil: #F7C531; --serre: #FFF3C4; --terre: #6B4028;
+}
+@media (prefers-color-scheme: dark) {
+  [data-theme='jardin'] {
+    --bg: #12271F; --card: #1B382C; --sep: #28503F; --line: #7FA58E; --ink: #EFFBE4; --soft: #BFD8C4;
+    --act: #A8E08A; --act-press: #C8F0B2; --on: #12271F; --star: #FF8A7A; --barre: #16264A; --plaque: transparent;
+    --ciel: #16264A; --colline: #1F4A38; --pre: #173A2A; --soleil: #F3EBC8; --serre: #2E2A1C; --terre: #2E1B11;
+  }
+}

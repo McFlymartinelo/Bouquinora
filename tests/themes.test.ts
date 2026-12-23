@@ -23,7 +23,7 @@ function colors(theme: string, dark: boolean) {
   return result;
 }
 
-for (const theme of ['librairie', 'bois', 'page', 'lavande'])
+for (const theme of ['librairie', 'bois', 'page', 'lavande', 'salon', 'format', 'fichier', 'jardin'])
   for (const dark of [false, true])
     test(`${theme}, ${dark ? 'sombre' : 'clair'} : contrastes suffisants`, () => {
       const c = colors(theme, dark);

@@ -1,3 +1,5 @@
+import { useTheme } from '../theme';
+
 const PATHS = {
   search: 'M17.5 11a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0zM16 16l5 5',
   'a-lire': 'M6.5 3.5h11v17L12 16l-5.5 4.5z',
@@ -27,8 +29,11 @@ export const Icon = ({ name, size = 24 }: { name: IconName; size?: number }) => 
     <path d={PATHS[name]} />
   </svg>
 );
-export const Star = ({ on, size = 32 }: { on: boolean; size?: number }) => (
-  <svg className={on ? 'star on' : 'star'} viewBox="0 0 24 24" aria-hidden="true" style={{ width: `${size / 16}rem`, height: `${size / 16}rem` }}>
-    <path d="M12 2.500l2.900 6.200 6.800.8-5 4.700 1.300 6.700L12 17.600 6 20.900l1.300-6.700-5-4.700 6.800-.8z" />
-  </svg>
-);
+const STAR = 'M12 2.500l2.900 6.200 6.800.8-5 4.700 1.300 6.700L12 17.600 6 20.900l1.300-6.700-5-4.700 6.800-.8z';
+/** Au jardin, un pétale remplace l'étoile. */
+export const Star = ({ on, size = 32 }: { on: boolean; size?: number }) => {
+  const petal = useTheme() === 'jardin';
+  return <svg className={on ? 'star on' : 'star'} viewBox="0 0 24 24" aria-hidden="true" style={{ width: `${size / 16}rem`, height: `${size / 16}rem` }}>
+    <path d={petal ? 'M12 2c7.500 6.500 7.500 14 0 20-7.500-6-7.500-13.500 0-20z' : STAR} />
+  </svg>;
+};

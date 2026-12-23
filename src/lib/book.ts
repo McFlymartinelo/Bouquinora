@@ -47,4 +47,8 @@ export const today = () => {
 };
 const longDate = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
 export const formatDay = (day: string) => longDate.format(new Date(`${day}T12:00:00`));
+const shortDate = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short' });
+/** L'année n'est écrite que si elle est demandée ou différente de l'année en cours. */
+export const formatShort = (day: string, year = false) =>
+  shortDate.format(new Date(`${day}T12:00:00`)) + (year || !day.startsWith(today().slice(0, 4)) ? ` ${day.slice(0, 4)}` : '');
 export const formatTime = (time: number) => longDate.format(new Date(time));

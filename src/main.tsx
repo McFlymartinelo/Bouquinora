@@ -4,6 +4,7 @@ import { startAccount } from './lib/account';
 import { reload } from './lib/store';
 import './themes.css';
 import './styles.css';
+import './ambiances.css';
 import { startTheme } from './theme';
 
 startTheme();

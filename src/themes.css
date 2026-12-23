@@ -1,0 +1,74 @@
+/* Toutes les couleurs de l'application. Pour en changer, il suffit de modifier ce fichier.
+   Chaque thème a une version claire, puis une version sombre suivie selon le réglage du téléphone. */
+
+/* Communs à tous les thèmes : les statuts de la marque. */
+[data-theme] {
+  color-scheme: light;
+  --a-lire: #7F4C08; --a-lire-fond: #F7E6C4;
+  --en-cours: #9A3B19; --en-cours-fond: #F8DDD0;
+  --lus: #25614B; --lus-fond: #DCE8DC;
+  --plaque: #FBF4E6;
+  --rayon: 14px;
+  --planche: var(--sep);
+}
+@media (prefers-color-scheme: dark) {
+  [data-theme] {
+    color-scheme: dark;
+    --a-lire: #F0C272; --a-lire-fond: #3F3015;
+    --en-cours: #F4AC8F; --en-cours-fond: #47281C;
+    --lus: #9CCDB4; --lus-fond: #20382E;
+    --plaque: #1B1613;
+  }
+}
+
+/* Librairie : la palette du guide de marque. */
+[data-theme='librairie'] {
+  --bg: #FBF4E6; --card: #FFFDF8; --sep: #EFE3CC; --line: #8F7A5E; --ink: #2B211A; --soft: #65564A;
+  --act: #1D4A3C; --act-press: #143529; --on: #FFFDF8; --star: #C4761B;
+}
+@media (prefers-color-scheme: dark) {
+  [data-theme='librairie'] {
+    --bg: #1B1613; --card: #27201B; --sep: #3A3029; --line: #8F7E6D; --ink: #F5EBDA; --soft: #C9BAA7;
+    --act: #9CCDB4; --act-press: #C0E2D0; --on: #10281F; --star: #F0B04A;
+  }
+}
+
+/* Étagères en bois : chêne clair le jour, noyer la nuit. */
+[data-theme='bois'] {
+  --bg: #F0DCBA; --card: #FFF6E4; --sep: #D9B98A; --line: #7E5F3A; --ink: #2E1A0C; --soft: #5C4227;
+  --act: #6B2F14; --act-press: #4A1F0C; --on: #FFF6E4; --star: #A85A0A;
+  --rayon: 8px; --planche: linear-gradient(#C98B50, #A9683A 25%, #7F4B24);
+}
+@media (prefers-color-scheme: dark) {
+  [data-theme='bois'] {
+    --bg: #2C1A0F; --card: #3D2616; --sep: #5A3A22; --line: #A58460; --ink: #FFF1DA; --soft: #DCC3A0;
+    --act: #FFD27A; --act-press: #FFE3AC; --on: #2E1606; --star: #FFC14D;
+    --planche: linear-gradient(#9A6437, #744621 25%, #512E14);
+  }
+}
+
+/* Page blanche : le moins de couleur possible autour des couvertures. */
+[data-theme='page'] {
+  --bg: #FFFFFF; --card: #F4F5F7; --sep: #E1E4E8; --line: #737C88; --ink: #14171C; --soft: #56606D;
+  --act: #1D4A3C; --act-press: #143529; --on: #FFFFFF; --star: #B96A12;
+  --plaque: #FFFFFF; --rayon: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  [data-theme='page'] {
+    --bg: #0E0F11; --card: #1B1D21; --sep: #303339; --line: #858D99; --ink: #F3F4F6; --soft: #B6BCC6;
+    --act: #F3F4F6; --act-press: #FFFFFF; --on: #14171C; --star: #F0B04A;
+    --plaque: #1B1613;
+  }
+}
+
+/* Lavande : doux et arrondi. */
+[data-theme='lavande'] {
+  --bg: #F5F0FC; --card: #FFFFFF; --sep: #E2D7F3; --line: #7F6FA0; --ink: #2A1B45; --soft: #5C4D78;
+  --act: #5B3A9E; --act-press: #432878; --on: #FFFFFF; --star: #B5600F; --rayon: 24px;
+}
+@media (prefers-color-scheme: dark) {
+  [data-theme='lavande'] {
+    --bg: #1B1426; --card: #281E38; --sep: #3D2F54; --line: #8F7FAD; --ink: #F3ECFF; --soft: #C9BBE0;
+    --act: #C9B0FF; --act-press: #DDCCFF; --on: #24104A; --star: #F0B04A;
+  }
+}

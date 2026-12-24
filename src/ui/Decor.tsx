@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react';
 import type { Shelf } from '../lib/book';
 import { pick } from '../lib/hue';
 import type { Scene } from '../theme';
+import { ChristmasPreview } from './Noel';
 
 /* Dessins des ambiances. Ils ne disent rien de plus que le texte : ils sont cachés aux lecteurs d'écran. */
 type Props = { className?: string; style?: CSSProperties };
@@ -125,6 +126,7 @@ export const ScenePreview = ({ scene }: { scene: Scene }) => (
         <path d={`M20 ${Number(y) + 16}h44M20 ${Number(y) + 23}h32`} stroke="#1E2430" strokeWidth="2.5" /></g>)}
       <path d="M16 19v81" stroke="#E58A84" /><path d="M84 82h24v9H84z" fill="none" stroke="#C2261F" strokeWidth="2" transform="rotate(-6 96 86)" />
     </>}
+    {scene === 'noel' && <ChristmasPreview />}
     {scene === 'jardin' && <>
       <path fill="#BFE6F7" d="M0 0h120v60H0z" /><circle cx="94" cy="18" r="10" fill="#F7C531" /><path d="M0 34Q32 20 64 30t56-4v40H0z" fill="#8FCB6B" /><path d="M0 50q34-10 66-2t54-2v24H0z" fill="#5DAE57" /><path fill="#6B4028" d="M0 66h120v34H0z" />
       {[24, 60, 96].map((x, i) => <g key={x}><path d={`M${x} 64V34`} stroke={STEM} strokeWidth="3" /><g transform={`translate(${x} 32)`}><Bloom color={PETALS[i]!} r={14} total={i === 1 ? 8 : 5} /></g>

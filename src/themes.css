@@ -73,7 +73,7 @@
   }
 }
 
-/* Les quatre ambiances changent aussi les formes et les décors : voir ambiances.css.
+/* Les ambiances changent aussi les formes et les décors : voir ambiances.css.
    --barre : couleur de la barre du téléphone quand elle diffère du fond. */
 
 /* Le salon : mur vert, bibliothèque en bois et lampe allumée. Toujours sombre, plus encore la nuit. */
@@ -134,5 +134,21 @@
     --bg: #12271F; --card: #1B382C; --sep: #28503F; --line: #7FA58E; --ink: #EFFBE4; --soft: #BFD8C4;
     --act: #A8E08A; --act-press: #C8F0B2; --on: #12271F; --star: #FF8A7A; --barre: #16264A; --plaque: transparent;
     --ciel: #16264A; --colline: #1F4A38; --pre: #173A2A; --soleil: #F3EBC8; --serre: #2E2A1C; --terre: #2E1B11;
+  }
+}
+
+/* Noël : dehors le village sous la neige, dedans la cheminée, le sapin et les cadeaux. Le matin, puis la veillée. */
+[data-theme='noel'] {
+  --bg: #F1F6F9; --card: #FFFFFF; --sep: #D5E2E9; --line: #6B7F8C; --ink: #16262E; --soft: #455863;
+  --act: #A3182B; --act-press: #7D0F1F; --on: #FFFFFF; --star: #B5700A; --rayon: 16px; --barre: #B9D6EA; --plaque: transparent;
+  --ciel: #B9D6EA; --ciel-bas: #E4EFF5; --colline: #CFE0EA; --neige: #FFFFFF; --fenetre: #FFD66B; --traineau: #5A2A33;
+  --mur: #A32638; --mur-raie: #AE3244; --sapin: #1F6B45; --pierre: #DDD6CF; --joint: #B9AFA6; --manteau: #F7F3EE; --sol: #7A4A2A; --sol-joint: #653A1F;
+}
+@media (prefers-color-scheme: dark) {
+  [data-theme='noel'] {
+    --bg: #141C33; --card: #1F2A47; --sep: #2C3959; --line: #8794B5; --ink: #F4F7FF; --soft: #C0CAE0;
+    --act: #F5CF7A; --act-press: #FFE3A8; --on: #2A1608; --star: #F5CF7A; --barre: #0E1836; --plaque: transparent;
+    --ciel: #0E1836; --ciel-bas: #24386A; --colline: #3A5080; --neige: #C9D8EA; --fenetre: #FFD66B; --traineau: #F4F7FF;
+    --mur: #5A1220; --mur-raie: #641928; --sapin: #1B5237; --pierre: #6F6460; --joint: #51474A; --manteau: #A5968C; --sol: #40230F; --sol-joint: #2E180A;
   }
 }

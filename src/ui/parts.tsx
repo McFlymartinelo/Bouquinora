@@ -8,6 +8,7 @@ import logo from '../assets/logos/bouquinora-logo-horizontal.svg';
 import { useTheme } from '../theme';
 import { Stage } from './Decor';
 import { Icon, type IconName, Star } from './Icon';
+import { ChristmasStage } from './Noel';
 import { useBack } from './navigation';
 
 export function Logo() {
@@ -171,13 +172,13 @@ export const ShelfButtons = ({ onPick, disabled }: { onPick: (shelf: Shelf) => v
   </div>
 );
 export const ShelfSwitch = ({ value, onChange }: { value: Shelf; onChange: (shelf: Shelf) => void }) => {
-  const garden = useTheme() === 'jardin';
+  const theme = useTheme();
   return <fieldset className="switch on-shelf">
     <legend className="section-title">Étagère</legend>
     {[SHELVES[1], SHELVES[0], SHELVES[2]].map((shelf) => (
       <label key={shelf} className={shelf}>
         <input type="radio" name="shelf" checked={value === shelf} onChange={() => onChange(shelf)} />
-        {garden ? <Stage shelf={shelf} /> : <Icon name={shelf} size={20} />}{STATUS_LABEL[shelf]}
+        {theme === 'jardin' ? <Stage shelf={shelf} /> : theme === 'noel' ? <ChristmasStage shelf={shelf} /> : <Icon name={shelf} size={20} />}{STATUS_LABEL[shelf]}
       </label>
     ))}
   </fieldset>;

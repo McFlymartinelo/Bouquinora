@@ -13,6 +13,7 @@ export const SCENES = [
   { id: 'format', label: 'Grand format', hint: 'De grandes couleurs' },
   { id: 'fichier', label: 'Le fichier', hint: 'Fiches et tampons' },
   { id: 'jardin', label: 'Le jardin', hint: 'Une fleur par livre lu' },
+  { id: 'noel', label: 'Noël', hint: 'Un sapin décoré de vos livres' },
 ] as const;
 export type Scene = (typeof SCENES)[number]['id'];
 export type Theme = (typeof THEMES)[number]['id'] | Scene;

@@ -5,8 +5,10 @@ import { type Book, plural, today } from '../lib/book';
 import { earnedBadges, readBooks } from '../lib/reading';
 import { searchBooks } from '../lib/search';
 import { needsBackup, snoozeReminder, useLibrary } from '../lib/store';
+import { useTheme } from '../theme';
 import { Icon } from '../ui/Icon';
 import { useBack } from '../ui/navigation';
+import { ChristmasStage } from '../ui/Noel';
 import { BookRow, ButtonLink, Logo } from '../ui/parts';
 import { Shelves } from '../ui/Shelves';
 
@@ -27,6 +29,7 @@ function ReadingLink({ books }: { books: Book[] }) {
 }
 
 export function Home() {
+  const theme = useTheme();
   const library = useLibrary();
   const { books } = library;
   const { account } = useAccount();
@@ -57,7 +60,7 @@ export function Home() {
       <main className="page home">
         <Logo />
         <div className="message">
-          <span className="message-icon"><Icon name="shelf" size={40} /></span>
+          <span className="message-icon">{theme === 'noel' ? <ChristmasStage shelf="a-lire" /> : <Icon name="shelf" size={40} />}</span>
           <h1 className="title">Vos étagères vous attendent</h1>
           <p>Prenez un livre près de vous et scannez le code-barres au dos.</p>
           <div className="stack actions">

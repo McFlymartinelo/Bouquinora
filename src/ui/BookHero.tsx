@@ -1,6 +1,7 @@
 import { type Book, formatShort } from '../lib/book';
 import { useTheme } from '../theme';
 import { Lamp, Meadow, Mug, RatedFlower, Stage } from './Decor';
+import { Fireside, RatedTree, Unwrap } from './Noel';
 import { Cover } from './parts';
 
 /** Haut de la fiche : couverture, titre et auteurs, dans le décor du thème. */
@@ -11,7 +12,9 @@ export function BookHero({ book }: { book: Book }) {
     <div className="hero">
       <div className="hero-art">
         {theme === 'jardin' && <Meadow />}
-        <Cover book={book} />
+        {theme === 'noel' && book.shelf === 'a-lire' ? <Unwrap title={book.title}><Cover book={book} /></Unwrap> : <Cover book={book} />}
+        {theme === 'noel' && book.shelf === 'en-cours' && <Fireside />}
+        {theme === 'noel' && read && <RatedTree rating={book.rating} />}
         {theme === 'salon' && <><Mug className="mug" /><Lamp className="lamp" /></>}
         {theme === 'jardin' && (read ? <RatedFlower className="big-flower" rating={book.rating} /> : <Stage className="big-stage" shelf={book.shelf} />)}
         {theme === 'fichier' && read && book.finishedOn && <p className="stamp big">Terminé le <b>{formatShort(book.finishedOn, true)}</b></p>}

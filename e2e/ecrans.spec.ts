@@ -7,7 +7,7 @@ const COPY = process.env.COPIE;
 test.use({ serviceWorkers: 'block' });
 
 /** Chaque écran, dans chaque thème, en clair et en sombre, puis avec un texte doublé sur un écran étroit. */
-for (const theme of ['librairie', 'bois', 'page', 'lavande', 'salon', 'format', 'fichier', 'jardin'])
+for (const theme of ['librairie', 'bois', 'page', 'lavande', 'salon', 'format', 'fichier', 'jardin', 'noel'])
   for (const [mode, scheme, size, width] of [['clair', 'light', '100%', 412], ['sombre', 'dark', '100%', 412], ['200', 'light', '200%', 360]] as const)
     test(`${theme} ${mode}`, async ({ page }) => {
       test.setTimeout(90_000);

@@ -39,3 +39,29 @@ test('terminer des livres remplit le bilan et donne des badges', async ({ page }
   await page.getByLabel('Année').selectOption('Toutes');
   await expect(page.getByRole('heading', { name: 'Année par année' })).toBeVisible();
 });
+
+test('une relecture prend la date du jour, une fausse manœuvre garde l’ancienne', async ({ page }) => {
+  await catalogues(page);
+  await addByHand(page, 'Nana', 'Émile Zola', 'Lus');
+  const shelf = (name: string) => page.locator('.switch label', { hasText: new RegExp(`^${name}$`) });
+  const done = page.getByRole('button', { name: 'C’est fait' });
+  const date = page.getByLabel(/^Terminé le/);
+  await done.click();
+  await date.fill('2025-03-10');
+
+  await shelf('En cours').click();
+  await shelf('Lu').click();
+  await done.click();
+  await expect(date).toHaveValue('2025-03-10');
+
+  await shelf('En cours').click();
+  await expect(date).toBeHidden();
+  const url = page.url();
+  await page.goto('./#/');
+  await expect(page.getByRole('heading', { level: 1, name: 'Mes livres' })).toBeAttached();
+  await page.goto(url);
+  await shelf('Lu').click();
+  await done.click();
+  const now = await page.evaluate(() => new Date().toLocaleDateString('sv-SE'));
+  await expect(date).toHaveValue(now);
+});

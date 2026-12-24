@@ -39,12 +39,16 @@ function Details({ book }: { book: Book }) {
     if (finishing.current && !finish.open) celebrate();
     finishing.current = finish.open;
   }, [finish.open]);
+  // Livre retiré des « Lus » sans avoir quitté sa fiche depuis : le remettre annule ce geste.
+  const unshelved = useRef(false);
   // Une écriture refusée est signalée en haut de l'écran.
   const save = (patch: Partial<Book>) => void updateBook(book.id, patch).catch(console.error);
 
   function move(shelf: Shelf) {
     const finished = shelf === 'lus' && book.shelf !== 'lus';
-    save({ shelf, ...(finished && !book.finishedOn && { finishedOn: today() }) });
+    if (book.shelf === 'lus' && !finished) unshelved.current = true;
+    // Une relecture prend la date du jour ; une fausse manœuvre garde la date d'avant.
+    save({ shelf, ...(finished && !(unshelved.current && book.finishedOn) && { finishedOn: today() }) });
     if (finished) finish.show();
   }
 

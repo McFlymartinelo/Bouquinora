@@ -42,6 +42,8 @@ Vous gagnez des badges de deux façons :
 
 Pour qu'un livre compte dans un mois, sa fiche doit avoir une date dans **Terminé le**.
 
+Vous relisez un livre ? Remettez-le dans **En cours**, puis touchez **Lu** quand vous l'avez fini : il prend la date du jour. Seule la dernière lecture est comptée.
+
 ## Changer les couleurs
 
 1. Touchez **Réglages**, puis **Thème**.

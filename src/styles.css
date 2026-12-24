@@ -205,5 +205,31 @@ dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 20px; } dt { color
 .camera :focus-visible { outline-color: #F0B04A; }
 .scan-help { background: var(--bg); padding: 22px 24px calc(20px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 10px; }
 
+/* Mes lectures */
+.read-total { font: 400 1.75rem/1.2 'Young Serif', Georgia, serif; } .read-total strong { font-weight: 400; font-size: 4rem; line-height: 1; margin-right: 4px; }
+.piles { display: flex; overflow-x: auto; scrollbar-width: none; }
+.pile { flex: 1 0 1.5rem; display: flex; flex-direction: column; justify-content: flex-end; text-align: center; color: var(--soft); font-size: 1rem; }
+.years .pile { flex-basis: 3.25rem; }
+.pile > div { display: flex; flex-direction: column-reverse; gap: 2px; padding: 0 2px; border-bottom: 8px solid var(--sep); margin-bottom: 4px; }
+.pile i { display: block; width: 100%; max-width: 72px; margin: 0 auto; border-radius: 2px; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 35%, transparent); }
+.pile .unknown { box-shadow: none; border: 2px dashed var(--line); }
+.badges { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 5.75rem), 1fr)); gap: 16px 8px; text-align: center; }
+.badges li > :not(.medal) { display: block; line-height: 1.35; }
+.medal { display: inline-grid; place-items: center; width: 4rem; height: 5rem; flex: none; color: #FFFDF8; }
+.medal > * { grid-area: 1 / 1; } .medal svg { width: 100%; height: 100%; }
+.medal b { align-self: start; font: 400 1.5rem/4rem 'Young Serif', Georgia, serif; } .medal.mois b { line-height: 3.5rem; }
+.medal .shape { fill: currentColor; stroke: color-mix(in srgb, var(--ink) 35%, transparent); } .medal .trim { fill: none; stroke: #FFFDF8A0; stroke-width: 1.5; }
+.medal.next { color: var(--soft); } .medal.next .shape { fill: var(--card); stroke: var(--line); stroke-width: 2; stroke-dasharray: 5 4; } .medal.next .trim { stroke: none; }
+.loved > .covers { margin-top: 8px; }
+.lines li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 16px; padding: 12px 0; } .lines li + li { border-top: 1px solid var(--sep); }
+.undated summary { display: flex; align-items: center; gap: 14px; min-height: 48px; line-height: 1.4; } .undated b { display: block; } .undated small { color: var(--soft); }
+.undated ul { margin-top: 8px; } .undated li { border-top: 1px solid var(--sep); }
+.choice:not(.first, .a-lire, .en-cours, .lus) small { color: var(--soft); }
+.won { background: var(--lus-fond); color: var(--lus); border-radius: var(--rayon); padding: 16px 18px; }
+.won li { display: flex; align-items: center; gap: 16px; margin-top: 10px; line-height: 1.35; } .won li > b { min-width: 0; }
+.won .medal { animation: award .6s cubic-bezier(.3, 1.4, .6, 1) backwards; }
+@keyframes award { from { transform: translateY(-28px) rotate(-14deg) scale(.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .won .medal { animation: none; } }
+
 .address { font-weight: 700; overflow-wrap: anywhere; }
 .hint { margin-bottom: 8px; }

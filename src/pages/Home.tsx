@@ -1,13 +1,30 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router';
 import { useAccount } from '../lib/account';
-import { plural } from '../lib/book';
+import { type Book, plural, today } from '../lib/book';
+import { earnedBadges, readBooks } from '../lib/reading';
 import { searchBooks } from '../lib/search';
 import { needsBackup, snoozeReminder, useLibrary } from '../lib/store';
 import { Icon } from '../ui/Icon';
 import { useBack } from '../ui/navigation';
 import { BookRow, ButtonLink, Logo } from '../ui/parts';
 import { Shelves } from '../ui/Shelves';
+
+/** Entrée du bilan, dès le premier livre lu. */
+function ReadingLink({ books }: { books: Book[] }) {
+  const read = readBooks(books);
+  if (!read.length) return null;
+  const year = today().slice(0, 4);
+  const recent = read.filter((book) => book.finishedOn?.startsWith(year)).length;
+  const badges = earnedBadges(books).length;
+  return (
+    <div className="reading-link">
+      <Link to="/lectures" className="choice"><Icon name="pile" size={30} />
+        <span><b>Mes lectures</b><small>{recent ? `${plural(recent, 'livre')} en ${year}` : `${plural(read.length, 'livre')} en tout`}, {plural(badges, 'badge')}</small></span>
+        <Icon name="next" size={20} /></Link>
+    </div>
+  );
+}
 
 export function Home() {
   const library = useLibrary();
@@ -81,6 +98,7 @@ export function Home() {
             </div>
           )}
           <Shelves books={books} />
+          <ReadingLink books={books} />
         </>
       )}
     </main>

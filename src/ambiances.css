@@ -188,3 +188,18 @@ html[data-theme='fichier'] { background: var(--meuble); }
 [data-theme='jardin'] .hero { gap: 0; } [data-theme='jardin'] .hero > div:last-child { margin: 0 -24px; padding: 18px 24px 0; background: var(--bg); }
 [data-theme='jardin'] .hero ~ * { position: relative; }
 [data-theme='jardin'] .on-shelf label { flex-direction: column; gap: 2px; padding: 8px; font-weight: 700; } [data-theme='jardin'] .on-shelf svg { width: 46px; }
+
+/* ---------- Mes lectures ---------- */
+[data-theme='format'] .read-total { font: 900 2.75rem/.9 'Darker Grotesque', 'Arial Narrow', sans-serif; } [data-theme='format'] .read-total strong { font-weight: 900; font-size: 6rem; line-height: .7; }
+[data-theme='format'] .fiche .won { background: var(--card); }
+[data-theme='format'] .medal b { font-family: 'Figtree', system-ui, sans-serif; font-weight: 700; }
+[data-theme='fichier'] :is(.read-total, .medal b) { font-family: 'Zilla Slab', Rockwell, Georgia, serif; font-weight: 700; }
+[data-theme='jardin'] :is(.read-total, .medal b) { font-family: 'Baloo 2', 'Trebuchet MS', sans-serif; font-weight: 700; }
+/* La ligne de l'accueil prolonge la dernière étagère, qui lui laisse la place au-dessus du menu. */
+:is([data-theme='format'], [data-theme='fichier'], [data-theme='jardin']) .home:has(.reading-link) .shelves { margin-bottom: -16px; }
+:is([data-theme='format'], [data-theme='jardin']) .home:has(.reading-link) .shelf:last-child, [data-theme='fichier'] .home:has(.reading-link) .shelf:last-child > :is(.covers, .empty) { padding-bottom: 20px; }
+:is([data-theme='format'], [data-theme='fichier'], [data-theme='jardin']) .reading-link { padding-bottom: calc(8rem + env(safe-area-inset-bottom)); }
+[data-theme='format'] .reading-link { --card: #FFFFFF; --ink: #14163A; --soft: #4B4F75; color: var(--ink); margin: 0 -24px; padding-inline: 24px; background: var(--bande-3); box-shadow: 0 0 0 100vmax var(--bande-3); clip-path: inset(0 -100vmax); }
+[data-theme='format'] .reading-link .choice { border-color: transparent; }
+[data-theme='fichier'] .reading-link { background: var(--bg); padding-inline: 12px; }
+[data-theme='jardin'] .reading-link { margin: 0 -24px; padding-inline: 24px; background: var(--terre); box-shadow: 0 0 0 100vmax var(--terre); clip-path: inset(0 -100vmax); }

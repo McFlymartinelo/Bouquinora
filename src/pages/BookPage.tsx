@@ -2,8 +2,9 @@ import { type CSSProperties, useState } from 'react';
 import { useLocation, useParams } from 'react-router';
 import { type Book, formatTime, plural, type Shelf, today } from '../lib/book';
 import { useHue } from '../lib/hue';
-import { deleteBook, updateBook, useBook, useCover } from '../lib/store';
+import { deleteBook, updateBook, useBook, useCover, useLibrary } from '../lib/store';
 import { useTheme } from '../theme';
+import { NewBadges } from '../ui/Badges';
 import { BookHero } from '../ui/BookHero';
 import { BookForm } from '../ui/BookForm';
 import { Icon } from '../ui/Icon';
@@ -24,6 +25,7 @@ function Details({ book }: { book: Book }) {
   const finish = usePanel('termine');
   const remove = usePanel('supprimer');
   const back = useBack();
+  const { books } = useLibrary();
   const added = Boolean((useLocation().state as { added?: boolean } | null)?.added);
   const theme = useTheme();
   const hue = useHue(useCover(book), book.title);
@@ -84,6 +86,7 @@ function Details({ book }: { book: Book }) {
 
       {finish.open && (
         <Sheet title="Livre terminé !" onClose={finish.hide}>
+          <NewBadges books={books} book={book} />
           <p>Voulez-vous garder un souvenir de cette lecture ?</p>
           <Rating name="note-fin" value={book.rating} onChange={(rating) => save({ rating })} />
           <Comment value={book.comment} onSave={(comment) => updateBook(book.id, { comment })} />

@@ -99,6 +99,7 @@ Pour changer la structure des données, ajoutez une étape à la fin de `UPGRADE
 
 - `server/` : comptes et livres (Node et SQLite). `src/lib/sync.ts` : synchronisation. Si deux appareils changent la même fiche, les changements sont réunis champ par champ.
 - `src/lib` : logique sans interface. `src/pages` : écrans. `src/themes.css` : toutes les couleurs. `src/ambiances.css` et `src/ui/Decor.tsx` : formes et dessins des quatre ambiances.
+- `src/lib/reading.ts` : bilan et badges, calculés à partir des livres. Les paliers sont dans `LEVELS`. Seule la liste des badges déjà fêtés est gardée, sur chaque téléphone.
 - `identite-visuelle/` : fichiers d'origine, à ne pas modifier.
 - Informations sur les livres : catalogue de la BnF (Licence Ouverte), complété par Open Library. Google Books est écarté, car il demande une clé qui serait visible dans le navigateur.
 - Sauvegarde : un fichier `.json` qui contient tout, photos comprises.

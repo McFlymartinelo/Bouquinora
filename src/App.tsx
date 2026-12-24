@@ -5,6 +5,7 @@ import { AccountPage, ForgotPage, LoginPage, PrivacyPage, ResetPage, SignUpPage 
 import { ChoicePage, IsbnPage, ManualPage, SearchPage } from './pages/Add';
 import { BookPage, EditPage } from './pages/BookPage';
 import { Home } from './pages/Home';
+import { ReadingPage } from './pages/Reading';
 import { ScanPage } from './pages/ScanPage';
 import { Settings } from './pages/Settings';
 import { ShelfPage } from './pages/ShelfPage';
@@ -64,6 +65,7 @@ const router = createHashRouter([{
   children: [
     { path: '/', element: <Home /> },
     { path: '/etagere/:shelf', element: <ShelfPage /> },
+    { path: '/lectures', element: <ReadingPage /> },
     { path: '/livre/:id', element: <BookPage /> },
     { path: '/livre/:id/modifier', element: <EditPage /> },
     { path: '/ajouter/scanner', element: <ScanPage /> },

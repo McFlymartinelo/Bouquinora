@@ -23,6 +23,17 @@ Le livre n'a pas de code-barres ? Touchez **Chercher un livre** et écrivez son 
 
 Écrivez un bout du titre ou de l'auteur en haut de **Mes livres**. Les accents et les majuscules ne comptent pas.
 
+## Mes lectures et mes badges
+
+En bas de **Mes livres**, touchez **Mes lectures** : vous y voyez vos livres lus, mois par mois ou année par année.
+
+Vous gagnez des badges de deux façons :
+
+- **dans un même mois** : 2, 3, 5, 8 puis 12 livres. Ils peuvent se regagner chaque mois.
+- **depuis le début** : 1, 5, 10, 25, 50 livres, et ainsi de suite.
+
+Pour qu'un livre compte dans un mois, sa fiche doit avoir une date dans **Terminé le**.
+
 ## Garder vos livres en ligne
 
 Avec un compte, vous retrouvez vos livres si vous changez de téléphone. Ce n'est pas obligatoire.

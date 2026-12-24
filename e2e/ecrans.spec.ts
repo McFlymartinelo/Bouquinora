@@ -20,11 +20,13 @@ for (const theme of ['librairie', 'bois', 'page', 'lavande', 'salon', 'format', 
       }, [theme, size]);
       const see = async (name: string) => {
         await page.waitForTimeout(250);
-        if (DIR) await page.screenshot({ path: `${DIR}/${theme}-${mode}-${name}.png`, fullPage: ['fiche', 'reglages', 'restaurer', 'manuel', 'creer', 'connexion', 'reglages-compte', 'compte', 'confidentialite'].includes(name) });
+        if (DIR) await page.screenshot({ path: `${DIR}/${theme}-${mode}-${name}.png`, fullPage: ['fiche', 'lectures', 'reglages', 'restaurer', 'manuel', 'creer', 'connexion', 'reglages-compte', 'compte', 'confidentialite'].includes(name) });
         await audit(page, name);
       };
       await page.goto('./');
       await see('vide');
+      await page.goto('./#/lectures');
+      await see('lectures-vide');
       if (COPY && fs.existsSync(COPY)) {
         await page.goto('./#/reglages');
         await page.getByLabel('Choisir un fichier').setInputFiles(COPY);
@@ -45,6 +47,8 @@ for (const theme of ['librairie', 'bois', 'page', 'lavande', 'salon', 'format', 
       await see('ajouter');
       await page.goto('./#/?q=admin');
       await see('recherche');
+      await page.goto('./#/lectures');
+      await see('lectures');
       await page.goto('./#/etagere/lus');
       await see('etagere');
       await page.goto('./#/etagere/en-cours');

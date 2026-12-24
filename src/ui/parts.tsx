@@ -39,11 +39,13 @@ export function BackBar() {
   return <button type="button" className="back" onClick={() => back()}><Icon name="back" />Retour</button>;
 }
 
+/** Couleur de reliure, propre à chaque titre. */
+export const tone = (title: string) => [...title].reduce((sum, c) => sum + c.charCodeAt(0), 0) % 4;
+
 /** Couverture de secours : une reliure en toile, d'une teinte propre à chaque titre. */
 function Binding({ title, authors }: Pick<BookInfo, 'title' | 'authors'>) {
-  const tone = [...title].reduce((sum, c) => sum + c.charCodeAt(0), 0) % 4;
   return (
-    <span className={`binding tone-${tone}`} aria-hidden="true">
+    <span className={`binding tone-${tone(title)}`} aria-hidden="true">
       <span className={title.length > 32 ? 'binding-title long' : 'binding-title'}>{title}</span>
       <span className="binding-author">{authors[0]}</span>
     </span>

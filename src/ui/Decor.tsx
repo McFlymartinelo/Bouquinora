@@ -75,6 +75,13 @@ export const Meadow = ({ flowers = 0, ...props }: { flowers?: number } & Props) 
         <g transform="translate(15 13)"><Bloom color={['#6E4BC4', '#FFFFFF', '#F7C531', '#F48FB1'][i % 4]!} r={12} /></g>
       </svg>
     ))}
+    {/* Un papillon le jour, des lucioles la nuit. */}
+    <div className="wild">
+      <svg className="butterfly" viewBox="-30 -24 60 48">
+        <g className="fx-wing"><path d="M0 0C-8-26-32-22-26-4-24 4-8 4 0 0zM0 0C-20 2-22 20-10 20-4 19 0 8 0 0z" fill="#6E4BC4" /></g><g className="fx-wing"><path d="M0 0C8-26 32-22 26-4 24 4 8 4 0 0zM0 0C20 2 22 20 10 20 4 19 0 8 0 0z" fill="#6E4BC4" /></g>
+        <path d="M0-10V12" stroke="#14352A" strokeWidth="3.5" strokeLinecap="round" /></svg>
+      {Array.from({ length: 9 }, (_, i) => <i key={i} style={{ left: `${(i * 41 + 8) % 94}%`, top: `${(i * 29 + 12) % 80}%`, animationDelay: `${-i * 1.1}s` }} />)}
+    </div>
   </div>
 );
 

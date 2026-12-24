@@ -5,7 +5,7 @@ import { pick } from '../lib/hue';
 import { christmasLine } from '../lib/noel';
 
 /* Dessins de l'ambiance de Noël, cachés aux lecteurs d'écran comme ceux de Decor.tsx.
-   Rien ne bouge plus de quelques secondes : la neige tombe à l'ouverture, puis quand on touche le village. */
+   La neige, le feu et les guirlandes ne s'arrêtent pas ; toucher le village ajoute une bourrasque. */
 type Props = { className?: string; style?: CSSProperties };
 const GOLD = '#F2BE4A';
 const BULBS = ['#FFD66B', '#FF7A6B', '#8FD3FF', '#A8E08A'];
@@ -36,13 +36,13 @@ function House({ x, w, h, wall, windows = 2 }: { x: number; w: number; h: number
   );
 }
 
-/** Le village, la neige et le traîneau. Toucher le village fait retomber la neige. */
+/** Le village, la neige et le traîneau. Toucher le village fait tomber une bourrasque et repasser le traîneau. */
 export function Village() {
   const [shake, setShake] = useState(0);
   return (
     <div className="village">
-      <div key={shake} className="snowfall" aria-hidden="true"><i /><i />
-        <svg className="sleigh" viewBox="0 0 150 40">
+      <div className="snowfall" aria-hidden="true"><i /><i />{shake > 0 && <i key={`neige${shake}`} className="gust" />}
+        <svg key={shake} className="sleigh" viewBox="0 0 150 40">
           <g fill="currentColor"><path d="M4 22h30q8 0 8-10h5q0 18-12 20H12Q4 32 4 22zM12 20q-2-14 7-15 8 0 8 15zM19 5q5-6 9-1l-4 3zM2 36h40q6 0 6-6h2q0 9-8 9H2z" />
             {[72, 104].map((x) => <path key={x} d={`M${x} 20q12-3 20 0l5-9-4-7 3 3 1-6 2 7 5-2-4 5 5 4-1 3-5-1-4 10 5 9-3 1-7-8h-10l-7 8-3-1 5-9z`} />)}</g>
           <path d="M46 20q14 6 28 1M94 21q6 4 12 0" stroke="currentColor" fill="none" />
@@ -142,7 +142,7 @@ export const RatedTree = ({ rating }: { rating: number | null }) => (
     <path d="M74 78q28 14 54 2M54 130q48 22 94 4M34 184q68 28 134 6" stroke={GOLD} strokeWidth="3" fill="none" />
     {[[100, 72], [76, 122], [126, 122], [64, 178], [134, 178]].map(([x, y], i) => {
       const on = i < (rating ?? 0);
-      return <g key={i} transform={`translate(${x} ${y})`}>{on && <circle r="22" fill="#FFE2A0" opacity=".35" />}<circle r="14" {...(on ? { fill: ['#E5394A', GOLD, '#6DB6F2', '#F1F6F9', '#E98BC0'][i] } : { fill: '#0003', stroke: '#F1F6F9', strokeWidth: 2, strokeDasharray: '4 4' })} />{on && <circle cx="-4" cy="-5" r="3.5" fill="#fffa" />}</g>;
+      return <g key={i} transform={`translate(${x} ${y})`}>{on && <circle className="glow" r="22" fill="#FFE2A0" opacity=".35" />}<circle r="14" {...(on ? { fill: ['#E5394A', GOLD, '#6DB6F2', '#F1F6F9', '#E98BC0'][i] } : { fill: '#0003', stroke: '#F1F6F9', strokeWidth: 2, strokeDasharray: '4 4' })} />{on && <circle cx="-4" cy="-5" r="3.5" fill="#fffa" />}</g>;
     })}
     {rating === 5 && <circle cx="100" cy="24" r="26" fill={GOLD} opacity=".35" />}
     <path transform="translate(100 25)" d="M0-22l6 14 15 1.500L9.5 4 13 19 0 11-13 19-9.5 4-21-6.5-6-8z" {...(rating === 5 ? { fill: GOLD } : { fill: '#0003', stroke: GOLD, strokeWidth: 2 })} />

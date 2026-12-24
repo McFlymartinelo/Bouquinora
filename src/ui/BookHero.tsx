@@ -3,6 +3,7 @@ import { useTheme } from '../theme';
 import { Lamp, Meadow, Mug, RatedFlower, Stage } from './Decor';
 import { Fireside, RatedTree, Unwrap } from './Noel';
 import { Cover } from './parts';
+import { Sign } from './Signs';
 
 /** Haut de la fiche : couverture, titre et auteurs, dans le décor du thème. */
 export function BookHero({ book }: { book: Book }) {
@@ -12,7 +13,7 @@ export function BookHero({ book }: { book: Book }) {
     <div className="hero">
       <div className="hero-art">
         {theme === 'jardin' && <Meadow />}
-        {theme === 'noel' && book.shelf === 'a-lire' ? <Unwrap title={book.title}><Cover book={book} /></Unwrap> : <Cover book={book} />}
+        {theme === 'noel' && book.shelf === 'a-lire' ? <Unwrap title={book.title}><Cover book={book} /></Unwrap> : <div className="signed"><Cover book={book} />{read && <Sign theme={theme} rating={book.rating} />}</div>}
         {theme === 'noel' && book.shelf === 'en-cours' && <Fireside />}
         {theme === 'noel' && read && <RatedTree rating={book.rating} />}
         {theme === 'salon' && <><Mug className="mug" /><Lamp className="lamp" /></>}

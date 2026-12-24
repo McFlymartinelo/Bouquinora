@@ -2,7 +2,7 @@ import { expect, type Page, test } from '@playwright/test';
 import { addByHand, catalogues } from './outils';
 
 test.use({ serviceWorkers: 'block' });
-const SCENES = ['salon', 'format', 'fichier', 'jardin'] as const;
+const SCENES = ['salon', 'format', 'fichier', 'jardin', 'librairie', 'bois', 'page', 'lavande'] as const;
 
 /** Une bibliothèque de trois livres, puis l'accueil dans le thème voulu. */
 async function start(page: Page, theme: string) {
@@ -15,6 +15,7 @@ async function start(page: Page, theme: string) {
   await addByHand(page, 'Bel-Ami', 'Guy de Maupassant', 'En cours');
   await page.evaluate((id) => localStorage.setItem('bouquinora-theme', id), theme);
   await page.goto('./#/');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.reload();
   // Retient les scènes jouées, trop brèves pour être attrapées à coup sûr.
   await page.evaluate(() => {
@@ -80,6 +81,27 @@ test('un appui passe la scène sans toucher la fiche cachée', async ({ page }) 
   await expect(page.getByRole('dialog')).toHaveCount(0);
 });
 
+test('le bandeau du libraire suit la note', async ({ page }) => {
+  await start(page, 'librairie');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await book(page, /Bel-Ami/).click();
+  await expect(page.locator('.sign')).toHaveCount(0);
+  await page.locator('#root .switch label', { hasText: /^Lu$/ }).click();
+  await page.getByRole('button', { name: 'Plus tard' }).click();
+  await expect(page.locator('.sign')).toHaveText('Lu');
+  await page.locator('#root .stars label').nth(3).click();
+  await expect(page.locator('.sign')).toHaveText('Lu et aimé');
+});
+
+test('le store de la librairie retient les appuis', async ({ page }) => {
+  await start(page, 'librairie');
+  await page.reload();
+  await expect(page.locator('.fx.shield')).toHaveCount(1);
+  await page.touchscreen.tap(80, 260);
+  await settled(page);
+  await expect(home(page)).toBeAttached();
+});
+
 test('décors coupés ou animations réduites : aucune scène, rien de caché', async ({ page }) => {
   await start(page, 'fichier');
   await settled(page);
@@ -110,3 +132,27 @@ test('salon : la lampe et le chat répondent, la barre de recherche non', async 
   await page.getByRole('searchbox').click();
   expect(await played(page)).toBe(before);
 });
+
+for (const theme of [...SCENES, 'noel'])
+  test(`${theme} : le décor ne s'arrête jamais, sauf si on le coupe`, async ({ page }) => {
+    await start(page, theme);
+    await settled(page);
+    /** Nombre de mouvements sans fin. */
+    const living = () => page.evaluate(() => document.getAnimations().filter((one) => one.playState === 'running' && one.effect?.getTiming().iterations === Infinity).length);
+    const everywhere = async (check: (count: number) => void) => {
+      check(await living());
+      await book(page, /Bel-Ami/).click();
+      await expect(page.locator('#root').getByRole('heading', { level: 1, name: 'Bel-Ami' })).toBeVisible();
+      await settled(page);
+      check(await living());
+      await page.goBack();
+      await expect(home(page)).toBeAttached();
+      await settled(page);
+    };
+    await everywhere((count) => expect(count).toBeGreaterThan(0));
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await everywhere((count) => expect(count).toBe(0));
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.evaluate(() => document.documentElement.setAttribute('data-calme', ''));
+    await everywhere((count) => expect(count).toBe(0));
+  });

@@ -11,6 +11,7 @@ import { Icon } from '../ui/Icon';
 import { useBack, usePanel } from '../ui/navigation';
 import { BackBar, Button, ButtonLink, Comment, Message, Rating, Sheet, ShelfSwitch } from '../ui/parts';
 import { celebrate, willCelebrate } from '../ui/scenes';
+import { Ambient } from '../ui/Signs';
 
 const Missing = () => (
   <main className="page"><Message icon="shelf" title="Ce livre n’est plus ici" actions={<ButtonLink to="/" replace>Voir mes livres</ButtonLink>}>
@@ -50,6 +51,7 @@ function Details({ book }: { book: Book }) {
   return (
     <main className="page fiche" data-fin={(finish.open && willCelebrate()) || undefined} style={{ '--teinte': hue } as CSSProperties}>
       <BackBar />
+      <Ambient />
       {/* Dans le fichier, les étagères sont les onglets de la fiche. */}
       {theme === 'fichier' && shelfSwitch}
       <div className="sheet-of-paper">

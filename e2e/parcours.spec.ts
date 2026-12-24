@@ -274,6 +274,7 @@ test('clair ou sombre et décors : le choix est gardé et passe avant le télép
   await page.locator('.modes label', { hasText: 'Toujours sombre' }).click();
   await expect(html).toHaveAttribute('data-nuit');
 
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
   const decor = page.getByRole('switch', { name: /^Décors animés/ });
   await page.locator('.theme-grid label', { hasText: 'Noël' }).click();
   const moving = () => page.locator('.home-preview .sleigh').evaluate((node) => getComputedStyle(node).animationName);

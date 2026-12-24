@@ -93,7 +93,7 @@ export function DisplayPage() {
       <ThemePicker />
       <ModePicker />
       <ul className="settings">
-        <Toggle icon="motion" title="Décors animés" hint={still ? 'Déjà arrêtés par un réglage du téléphone' : 'Livres qui volent, fleurs, neige, badges'} on={!calm} onChange={(on) => setCalm(!on)} />
+        <Toggle icon="motion" title="Décors animés" hint={still ? 'Déjà arrêtés par un réglage du téléphone' : 'Toujours en mouvement : fleurs, neige, livres qui volent'} on={!calm} onChange={(on) => setCalm(!on)} />
       </ul>
     </main>
   );

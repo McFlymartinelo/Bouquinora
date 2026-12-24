@@ -1,99 +1,11 @@
-import type { Scene } from '../theme';
-import { all, type Box, box, flat, hide, inPassage, inView, isCalm, one, type Passage, perform, play, put, show, takePassage, tidyHome, wait } from './motion';
+import type { Theme } from '../theme';
+import { backToShelf, burst, coverReady, fly, grow, heroCover, middle, OUT, page, PETAL, type Piece, px, rand, range, ring, type Scenes, source, SPRING, sway, volume, bookLink } from './gestures';
+import { all, box, flat, hide, inPassage, inView, isCalm, one, type Passage, perform, play, put, shield, show, takePassage, tidyHome, wait } from './motion';
+import { bois, lavande, librairie, page as blanche } from './scenes-simples';
 
-/* Les scènes du salon, de Grand format, du fichier et du jardin. Celles de Noël sont en CSS, dans ambiances.css. */
-interface Scenes {
-  /** L'accueil s'installe, une fois par ouverture de l'application. */
-  arrive: () => Promise<unknown>;
-  open: (passage: Passage) => Promise<unknown>;
-  close: (passage: Passage) => Promise<unknown>;
-  /** Le livre vient d'être terminé, et le panneau de la note est refermé. */
-  finish: () => Promise<unknown>;
-  touch: (el: Element, x: number, y: number) => Promise<unknown>;
-}
-const SPRING = 'cubic-bezier(.3, 1.5, .5, 1)';
-const OUT = 'cubic-bezier(.2, .8, .3, 1)';
-const px = (n: number) => `${n}px`;
-const rand = (a: number, b: number) => a + Math.random() * (b - a);
-const range = (n: number) => Array.from({ length: n }, (_, i) => i);
-const bookLink = (page: Element, id: string) => page.querySelector<HTMLElement>(`a[href$="/livre/${id}"]`);
-const heroCover = () => one('.hero .cover');
-const page = () => document.getElementById('root')!;
-
-type Piece = [className: string, style: Record<string, string>, html?: string];
-/** Des morceaux partent d'un point, puis retombent. */
-const burst = (x: number, y: number, n: number, piece: (i: number) => Piece, far = 170, fall = 120, duration = 1100) =>
-  Promise.all(range(n).map((i) => {
-    const angle = (i / n) * Math.PI * 2 + rand(-0.3, 0.3);
-    const reach = rand(far * 0.5, far);
-    const [className, style, html] = piece(i);
-    const el = put(className, { ...style, left: px(x), top: px(y) }, html);
-    const at = (k: number, dy: number, turn: number, scale: number) =>
-      `translate(calc(-50% + ${Math.cos(angle) * reach * k}px), calc(-50% + ${Math.sin(angle) * reach + dy}px)) rotate(${turn}deg) scale(${scale})`;
-    return play(el, [{ transform: 'translate(-50%, -50%) scale(.2)', opacity: 1 }, { transform: at(1, 0, rand(-200, 200), 1), opacity: 1, offset: 0.45 },
-      { transform: at(1.15, fall, rand(-360, 360), 0.8), opacity: 0 }], duration * rand(0.8, 1.1), 0, { easing: OUT });
-  }));
-/** Un petit dessin traverse l'écran en passant par des points. */
-const fly = (html: string, size: number, points: [number, number][], duration: number, delay = 0) =>
-  play(put('fx-fly', { width: px(size) }, html), points.map(([x, y], i) => ({ transform: `translate(${x}px, ${y}px) rotate(${i % 2 ? 12 : -12}deg)`, easing: 'ease-in-out' })), duration, delay);
-
-/** L'image de la couverture sort du stockage : on lui laisse un instant pour arriver. */
-async function coverReady() {
-  for (let i = 0; i < 15; i++) {
-    const cover = heroCover();
-    if (!cover?.hasAttribute('data-image') || cover.querySelector<HTMLImageElement>('img')?.complete) return;
-    await wait(20);
-  }
-}
-
+/* Les scènes du salon, de Grand format, du fichier et du jardin. 
+   Celles des thèmes simples sont dans scenes-simples.ts, celles de Noël en CSS, dans ambiances.css. */
 /* ---------- Le salon : le livre sort du rayon et pivote ---------- */
-/** Un livre en volume, du dos rangé (`spine`) à la couverture de la fiche. */
-function volume(from: Box, face: Box, cover: HTMLElement, spine: HTMLElement | null, reverse: boolean, duration: number) {
-  const k = from.h / face.h;
-  const depth = spine ? from.w / k : 14;
-  const el = put('fx-volume', { left: px(face.x), top: px(face.y), width: px(face.w), height: px(face.h) }, '<div class="fx-face"></div><div class="fx-spine"></div><div class="fx-pages"></div>');
-  const [front, back, pages] = [...el.children] as [HTMLElement, HTMLElement, HTMLElement];
-  const copy = cover.cloneNode(true) as HTMLElement;
-  copy.style.removeProperty('visibility');
-  front.append(copy);
-  front.style.transform = `translateZ(${depth / 2}px)`;
-  Object.assign(back.style, { width: px(depth), left: px((face.w - depth) / 2), transform: `rotateY(-90deg) translateZ(${face.w / 2}px)` });
-  Object.assign(pages.style, { width: px(depth), left: px((face.w - depth) / 2), transform: `rotateY(90deg) translateZ(${face.w / 2}px)` });
-  if (spine) {
-    const own = spine.cloneNode(true) as HTMLElement;
-    own.style.removeProperty('visibility');
-    own.removeAttribute('href');
-    Object.assign(own.style, { position: 'absolute', margin: '0', width: px(from.w), height: px(from.h), transform: `scale(${1 / k})`, transformOrigin: '0 0' });
-    const holder = document.createElement('div');
-    holder.className = 'covers';
-    holder.append(own);
-    back.append(holder);
-  }
-  const dx = from.x + from.w / 2 - face.x - face.w / 2;
-  const dy = from.y + from.h / 2 - face.y - face.h / 2;
-  const turn = spine ? 90 : 0;
-  const sunk = -(spine ? face.w : depth) / 2;
-  const at = (x: number, y: number, scale: number, rotate: number, z: number, tilt = 0) =>
-    ({ transform: `translate(${x}px, ${y}px) perspective(1100px) scale(${scale}) translateZ(${z}px) rotateX(${tilt}deg) rotateY(${rotate}deg)` });
-  return play(el, [{ ...at(dx, dy, k, turn, sunk), offset: 0 }, { ...at(dx, dy - 26, k * 1.1, turn, sunk, spine ? -9 : 0), offset: 0.24 },
-    { ...at(dx * 0.35, dy * 0.4 - 30, (k + 1) / 1.8, spine ? 32 : 38, sunk), offset: 0.66 }, { ...at(0, 0, 1, 0, -depth / 2), offset: 1 }], duration, 0, { direction: reverse ? 'reverse' : 'normal' });
-}
-/** Le dos du salon, ou la couverture partout ailleurs. */
-const source = (link: HTMLElement) => {
-  const spine = link.classList.contains('spine') ? link : null;
-  const el = spine ?? link.querySelector<HTMLElement>('.cover') ?? link;
-  return { spine, el, at: box(el) };
-};
-/** Amène le livre à l'écran, dans la page puis dans son rayon. */
-function bringIntoView(link: HTMLElement) {
-  const { y, h } = box(link);
-  if (y < 60 || y + h > innerHeight - 100) scrollBy({ top: y - (innerHeight - h) / 2.4, behavior: 'instant' });
-  const row = link.closest('.covers');
-  if (!row) return;
-  const [own, frame] = [box(link), box(row)];
-  if (own.x < frame.x || own.x + own.w > frame.x + frame.w) row.scrollLeft += own.x - frame.x - 24;
-}
-
 async function cat(stretch = false) {
   const svg = one('.on-top svg:first-child');
   if (!svg) return;
@@ -116,9 +28,6 @@ const steam = () => {
   const { x, y } = box(mug);
   for (const i of range(5)) void play(put('fx-steam', { left: px(x + 12 + i * 5), top: px(y + 4) }), [{ transform: 'scale(.3)', opacity: 0 }, { transform: 'translateY(-30px)', opacity: 0.5 }, { transform: 'translateY(-70px) scale(1.8)', opacity: 0 }], 900, i * 90);
 };
-const ring = (x: number, y: number) => Promise.all([0, 140].map((delay) =>
-  play(put('fx-ring', { left: px(x), top: px(y) }), [{ transform: 'translate(-50%, -50%) scale(0)', opacity: 1 }, { transform: 'translate(-50%, -50%) scale(1)', opacity: 0 }], 700, delay, { easing: OUT })));
-
 const salon: Scenes = {
   async arrive() {
     const books = all('.home .covers > li').filter(inView);
@@ -139,28 +48,7 @@ const salon: Scenes = {
     reveal();
     await flight;
   },
-  async close({ copy, id, tidy, reveal }) {
-    const link = bookLink(page(), id);
-    const cover = copy.querySelector<HTMLElement>('.hero .cover');
-    if (link && tidy) bringIntoView(link);
-    if (!link || !cover || !inView(link)) return play(copy, [{ opacity: 1 }, { opacity: 0 }], 200);
-    const { spine, el, at } = source(link);
-    const duration = tidy ? 1500 : 900;
-    const flight = volume(at, flat(cover), cover, spine, true, duration);
-    hide(el);
-    cover.style.visibility = 'hidden';
-    const row = [...(link.closest('.covers')?.children ?? [])];
-    const place = row.indexOf(link.closest('li')!);
-    // Ses voisins de droite se poussent pour lui laisser la place.
-    if (spine) row.slice(place + 1).forEach((next) => void play(next, [{ transform: `translateX(${-at.w - 3}px)` }, { transform: 'none' }], duration * 0.35, duration * 0.5, { easing: SPRING }));
-    await play(copy, [{ opacity: 1 }, { opacity: 0 }], duration * 0.35);
-    reveal();
-    await flight;
-    show(el);
-    if (!tidy) return;
-    void burst(at.x + at.w / 2, at.y + at.h, 7, () => ['fx-dot', { background: '#F0C76E', width: px(rand(4, 9)) }], 34, 4, 500);
-    await Promise.all(row.map((next, i) => play(next, ['none', 'rotate(6deg)', 'rotate(-3deg)', 'none'].map((transform) => ({ transform, transformOrigin: '50% 100%' })), 560, Math.abs(i - place) * 70)));
-  },
+  close: backToShelf,
   async finish() {
     steam();
     await wait(650);
@@ -170,7 +58,7 @@ const salon: Scenes = {
   async touch(el, x, y) {
     const [animal, lamp] = all('.on-top svg');
     if (animal?.contains(el)) return cat(true);
-    if (!lamp?.contains(el)) return ring(x, y);
+    if (!lamp?.contains(el)) return ring(x, y, '#F0C76E');
     const night = dark('#0008', '#000D');
     await play(night, [{ opacity: 0 }, { opacity: 1 }], 90);
     await wait(700);
@@ -184,8 +72,6 @@ const shape = (i: number): Piece => ['fx-shape', { background: SHAPES[i % 6]!, w
 const DEEP = 'hsl(var(--teinte) 60% 21%)';
 const circle = (r: number, x: number, y: number) => ({ clipPath: `circle(${r}px at ${x}px ${y}px)` });
 const reach = (x: number, y: number) => Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 10;
-const middle = ({ x, y, w, h }: Box) => [x + w / 2, y + h / 2] as const;
-
 const format: Scenes = {
   async arrive() {
     const books = all('.home .covers > li').filter(inView);
@@ -243,6 +129,8 @@ const format: Scenes = {
     await play(full, [circle(reach(toX, toY), toX, toY), circle(0, toX, toY)], 460);
   },
   async finish() {
+    // Le jaune cache la fiche : un appui ne doit pas la traverser.
+    const free = shield();
     const back = put('fx-full', { background: '#FFC93C' });
     const word = put('fx-read', {}, '<b>L</b><b>U</b>');
     void play(back, [{ transform: 'translateY(100%)' }, { transform: 'none' }], 300, 0, { easing: OUT });
@@ -250,6 +138,7 @@ const format: Scenes = {
     await wait(480);
     void burst(innerWidth / 2, innerHeight / 2, 26, shape, 330, 220, 1500);
     await wait(850);
+    free();
     void play(word, [{ transform: 'none' }, { transform: 'translateY(-110%)' }], 380);
     await play(back, [{ transform: 'none' }, { transform: 'translateY(-100%)' }], 420);
     await wait(400);
@@ -353,7 +242,6 @@ const fichier: Scenes = {
 const GREENS = ['#2E8B4E', '#1F6B3D', '#4E9F4A', '#3A7F45'];
 const BRIGHT = ['#D93A2B', '#F48FB1', '#F2A81D', '#6E4BC4'];
 const LEAF = (fill: string) => `<svg viewBox="0 0 200 120"><path d="M0 60C40-10 140-20 200 60 140 140 40 130 0 60z" fill="${fill}"/><path d="M4 60H190M50 60l26-30M50 60l26 30M90 60l28-32M90 60l28 32M130 60l22-22M130 60l22 22" stroke="#0002" stroke-width="4" fill="none"/></svg>`;
-const PETAL = (fill: string) => `<svg viewBox="0 0 20 28"><path d="M10 0c13 10 12 22 0 28C-2 22-3 10 10 0z" fill="${fill}"/></svg>`;
 const BUTTERFLY = (fill: string) => `<svg viewBox="-30 -24 60 48"><g class="fx-wing"><path d="M0 0C-8-26-32-22-26-4-24 4-8 4 0 0zM0 0C-20 2-22 20-10 20-4 19 0 8 0 0z" fill="${fill}"/></g><g class="fx-wing"><path d="M0 0C8-26 32-22 26-4 24 4 8 4 0 0zM0 0C20 2 22 20 10 20 4 19 0 8 0 0z" fill="${fill}"/></g><path d="M0-10V12" stroke="#14352A" stroke-width="3.5" stroke-linecap="round"/></svg>`;
 const petal = (i: number): Piece => ['fx-petal', {}, PETAL(BRIGHT[i % 4]!)];
 
@@ -375,10 +263,6 @@ async function foliage({ reveal }: Passage) {
   void burst(innerWidth / 2, innerHeight * 0.4, 12, petal, 190, 160, 1000);
   await Promise.all(leaves.map(({ el, delay, out, over }) => play(el, [over, out], 480, 40 + delay, { easing: 'cubic-bezier(.6, 0, .8, .3)' })));
 }
-const grow = (els: Element[], start: number) => els.forEach((el, i) => void play(el, [{ transform: 'scale(.3, 0)', offset: 0 }, { transform: 'scale(1.04, 1.1)', offset: 0.7 }, { transform: 'none', offset: 1 }].map((frame) => ({ ...frame, transformOrigin: '50% 100%' })), 620, start + i * 90));
-const sway = (els: Element[], strength: number, delay: (el: Element, i: number) => number) => Promise.all(els.map((el, i) =>
-  play(el, [0, strength, -strength * 0.6, strength * 0.4, 0].map((turn) => ({ transform: `rotate(${turn}deg)`, transformOrigin: '50% 100%', easing: 'ease-in-out' })), 1500, delay(el, i))));
-
 const jardin: Scenes = {
   async arrive() {
     const flowers = all('.home .on-lus .covers svg').filter(inView);
@@ -423,8 +307,8 @@ const jardin: Scenes = {
 };
 
 /* ---------- Appelées par les écrans ---------- */
-const SCENES: Partial<Record<Scene, Scenes>> = { salon, format, fichier, jardin };
-const current = () => SCENES[document.documentElement.dataset.theme as Scene];
+const SCENES: Partial<Record<Theme, Scenes>> = { salon, format, fichier, jardin, librairie, bois, page: blanche, lavande };
+const current = () => SCENES[document.documentElement.dataset.theme as Theme];
 export const hasScenes = () => current() !== undefined;
 /** Vrai quand une fête attend la fermeture du panneau « Livre terminé ! ». */
 export const willCelebrate = () => hasScenes() && !isCalm();

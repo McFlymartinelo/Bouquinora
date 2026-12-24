@@ -1,9 +1,10 @@
-/* Scènes des ambiances, jouées par src/ui/scenes.ts au-dessus de l'écran. */
+/* Scènes des thèmes, jouées par src/ui/scenes.ts et scenes-simples.ts au-dessus de l'écran. */
 .fx { position: fixed; inset: 0; z-index: 20; overflow: hidden; pointer-events: none; }
 /* Pendant un changement d'écran, les appuis n'atteignent pas la fiche encore cachée. */
 .fx.shield { pointer-events: auto; }
 .fx > * { position: absolute; }
-.fx-screen { left: 0; min-height: 100vh; }
+/* `isolation` : le menu et les signes de la copie restent derrière les décors. */
+.fx-screen { left: 0; min-height: 100vh; isolation: isolate; }
 .fx-full { inset: 0; }
 .fx-fly { left: 0; top: 0; } :is(.fx-fly, .fx-petal, .fx-leaf) svg { display: block; width: 100%; }
 .fx-dot { aspect-ratio: 1; border-radius: 50%; }
@@ -15,7 +16,7 @@
 .fx-spine { background: #0006; } .fx-spine .covers { display: block; overflow: visible; margin: 0; padding: 0; min-height: 0; background: none; box-shadow: none; }
 .fx-pages { background: repeating-linear-gradient(90deg, #EFE3CC 0 2px, #CDBD9C 2px 3px); }
 .fx-steam { width: 26px; height: 26px; border-radius: 50%; background: radial-gradient(#fff, #fff0 70%); }
-.fx-ring { width: 190px; height: 190px; border: 3px solid #F0C76E; border-radius: 50%; }
+.fx-ring { width: 190px; height: 190px; border: 3px solid; border-radius: 50%; }
 .fx-bubble { background: #FBF4E6; color: #2B211A; font: 400 1.0625rem/1 'Young Serif', Georgia, serif; padding: 9px 13px; border-radius: 16px 16px 16px 3px; transform-origin: 0 100%; }
 [data-theme='salon'] .on-top svg { overflow: visible; }
 
@@ -30,8 +31,112 @@
 
 /* Le jardin */
 .fx-leaf { filter: drop-shadow(0 4px 5px #0003); } .fx-petal { width: 16px; }
-.fx-wing { animation: fx-wing .16s ease-in-out infinite alternate; transform-origin: 0 0; } @keyframes fx-wing { to { transform: scaleX(.35); } }
+.fx-wing { transform-origin: 0 0; } @media (prefers-reduced-motion: no-preference) { .fx-wing { animation: fx-wing .16s ease-in-out infinite alternate; } } @keyframes fx-wing { to { transform: scaleX(.35); } }
 .fx-firefly { width: 8px; height: 8px; border-radius: 50%; background: #F9F3A0; box-shadow: 0 0 12px 5px #F3EB7A88; }
 
-/* Le tampon et la fleur attendent la fermeture du panneau « Livre terminé ! ». */
-[data-fin] :is(.stamp.big, .big-flower) { visibility: hidden; }
+/* Librairie */
+.fx-blind { inset: 0; } .fx-blind > * { position: absolute; }
+.fx-cloth { inset: 0 0 34px; background: repeating-linear-gradient(90deg, #1D4A3C 0 39px, #FBF4E6 39px 78px); box-shadow: inset 0 -26px 26px -20px #0005; }
+.fx-hem { inset: auto 0 0; height: 34px; background: radial-gradient(circle at 19.5px 0, #1D4A3C 19.5px, transparent 20px) 0 0 / 78px 100%, radial-gradient(circle at 58.5px 0, #EFE3CC 19.5px, transparent 20px) 0 0 / 78px 100%; }
+.fx-board { left: calc(50% - 120px); top: 27%; width: 240px; perspective: 800px; } .fx-board > div { transform-origin: 50% 6px; } .fx-board svg { display: block; width: 100%; margin-bottom: -4px; }
+.fx-flip { position: relative; height: 104px; transform-style: preserve-3d; }
+.fx-flip b { position: absolute; inset: 0; display: grid; place-items: center; border: 3px solid #FFFDF8; border-radius: 12px; background: #9A3B19; color: #FFFDF8; box-shadow: 0 6px 16px #0006; font: 400 40px/1 'Young Serif', Georgia, serif; backface-visibility: hidden; }
+.fx-flip b + b { transform: rotateY(180deg); background: #1D4A3C; }
+.fx-board.small { top: -8px; left: auto; right: 14px; width: 200px; } .small .fx-flip { height: 74px; transform: rotateY(180deg); } .small .fx-flip b { font-size: 28px; }
+.fx-book { perspective: 1200px; } .fx-book > *, .fx-lid > * { position: absolute; inset: 0; }
+.fx-leaflet { background: var(--bg); box-shadow: 0 6px 24px #0005; } .fx-lid { transform-origin: 0 50%; transform-style: preserve-3d; } .fx-lid > * { backface-visibility: hidden; } .fx-lid .cover { width: 100%; height: 100%; }
+.fx-lining { background: #E5D3B0; transform: rotateY(180deg); }
+
+/* Étagères en bois */
+.fx-doors { inset: 0; perspective: 1100px; } [data-nuit] .fx-doors { filter: brightness(.65); }
+.fx-doors > div { position: absolute; inset: 0 50% 0 0; transform-origin: 0 50%; backface-visibility: hidden; background: linear-gradient(90deg, #0003, transparent 12px calc(100% - 5px), #0006), repeating-linear-gradient(91deg, #A9683A 0 15px, #9F6034 15px 22px, #B2703F 22px 37px); }
+.fx-doors > div + div { inset: 0 0 0 50%; transform-origin: 100% 50%; }
+.fx-doors > div::before { content: ''; position: absolute; inset: 34px 26px; border: 7px solid #7F4B24; border-radius: 5px; box-shadow: inset 0 0 0 3px #C98B50, inset 0 12px 26px #0004; }
+.fx-doors i { position: absolute; top: 50%; right: 8px; width: 17px; height: 17px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #FFE9B0, #C4761B 70%); box-shadow: 0 3px 5px #0007; } .fx-doors > div + div i { right: auto; left: 8px; }
+
+/* Page blanche : la feuille transformée retient aussi le menu, posé en bas. */
+.fx-turn { inset: 0; perspective: 1700px; } .fx-turn > div { position: absolute; inset: 0; overflow: hidden; will-change: transform; backface-visibility: hidden; } .fx-turn .fx-screen { position: absolute; }
+.fx-shade { position: absolute; inset: 0; z-index: 9; background: linear-gradient(90deg, #0008, #0000 70%); } .to-right .fx-shade { background: linear-gradient(270deg, #0008, #0000 70%); }
+.fx-drop { width: 90px; height: 84px; border-radius: 47% 53% 58% 42% / 52% 44% 56% 48%; background: var(--ink); }
+
+/* Lavande */
+.fx-wave { inset: -44px 0; background: radial-gradient(circle at 50% 0, var(--mauve) 33px, transparent 34px) 0 calc(100% + 24px) / 66px 66px repeat-x, radial-gradient(circle at 50% 100%, var(--mauve) 33px, transparent 34px) 0 -24px / 66px 66px repeat-x, linear-gradient(var(--mauve), var(--mauve)) 0 42px / 100% calc(100% - 84px) no-repeat; }
+.bouquet { display: flex; align-items: flex-end; } .sprig { display: block; width: 100%; overflow: visible; }
+.bouquet .sprig { flex: none; width: 19px; margin-left: -4px; } .bouquet .sprig:nth-child(even) { width: 16px; }
+
+/* ---------- Le décor vivant : il ne s'arrête jamais, sauf si les décors animés sont coupés ---------- */
+:is(.home, .fiche):has(> .charm) { position: relative; isolation: isolate; }
+.charm { position: absolute; z-index: -1; right: 18px; top: env(safe-area-inset-top); height: 74px; pointer-events: none; }
+.charm > svg:only-child { display: block; height: 100%; width: auto; overflow: visible; }
+.fiche > .charm { z-index: 1; height: 56px; } .fiche > .bouquet { height: 74px; transform: scale(.76); transform-origin: 100% 0; }
+.bee { position: absolute; width: 20px; left: 30%; top: 4px; overflow: visible; }
+.pen { offset-path: path('M6 56q8-22 14-6t12 0q8-20 14-2t12 0q8-20 14-2t12 0q10-16 16 0'); offset-rotate: 0deg; offset-distance: 100%; }
+.written { stroke-dasharray: 1; }
+.spin { transform-box: fill-box; transform-origin: 50% 50%; }
+/* Ce qui n'existe qu'en mouvement est absent quand tout est calme. */
+.drift, .wild { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-calme]) :is(.drift, .wild) { display: block; pointer-events: none; overflow: hidden; }
+  .drift { position: fixed; z-index: -1; inset: 0; }
+  .drift i { position: absolute; top: -20px; width: 5px; height: 5px; border-radius: 50%; background: #D9952F; animation: poussiere 16s linear infinite; }
+  [data-theme='lavande'] .drift i { width: 10px; height: 14px; border-radius: 80% 10%; background: #A98AE8; animation-name: petale; }
+  .shop-sign { transform-origin: 50% 6%; animation: balance 3.2s ease-in-out infinite alternate; }
+  .pendulum { transform-origin: 30px 46px; animation: pendule 1s ease-in-out infinite alternate; } .second-hand { transform-origin: 30px 31px; animation: tour 60s steps(60) infinite; }
+  .written { animation: ecrire 7s ease-in-out infinite; } .pen { animation: plume 7s ease-in-out infinite; }
+  .bouquet .sprig { transform-origin: 50% 100%; animation: brise 2.8s ease-in-out infinite alternate; } .bouquet .sprig:nth-child(2n) { animation-delay: -1.3s; } .bouquet .sprig:nth-child(3n) { animation-delay: -2.1s; }
+  .bee { animation: abeille 9s ease-in-out infinite; }
+  .spin { animation: tour 14s linear infinite; } .back-spin { animation-direction: reverse; animation-duration: 20s; } .bob { animation: flotte 2.2s ease-in-out infinite alternate; }
+  .stamper { animation: tamponne 3.6s ease-in infinite; } .inked { animation: encre 3.6s linear infinite; }
+  [data-theme='fichier'] .shelf-head h2::after { content: ''; display: inline-block; width: 3px; height: .85em; margin: 0 -8px 0 5px; vertical-align: -.08em; background: currentColor; opacity: 0; animation: curseur 9s steps(1) infinite; }
+  [data-theme='fichier'] .on-a-lire h2::after { animation-delay: 3s !important; } [data-theme='fichier'] .on-lus h2::after { animation-delay: 6s !important; }
+  /* Grand format : un anneau part du disque. */
+  [data-theme='format'] .hero-art::after { content: ''; position: absolute; z-index: -1; left: 50%; top: 54%; width: min(92%, 21rem); aspect-ratio: 1; border-radius: 50%; border: 4px solid hsl(var(--teinte) 55% 60%); translate: -50% -50%; animation: anneau 3.4s ease-out infinite; }
+  /* Le salon : le chat respire, la lampe tremble un peu, la tasse fume. */
+  [data-theme='salon'] .on-top svg:first-child > path:is(:nth-child(1), :nth-child(2)) { transform-box: fill-box; transform-origin: 0 100%; animation: respire 2.2s ease-in-out infinite alternate; }
+  [data-theme='salon'] .on-top svg:first-child > path:nth-child(2) { animation: queue 1.7s ease-in-out infinite alternate; }
+  [data-theme='salon'] :is(.on-top svg:last-child, .lamp) > ellipse { animation: lampe 3s ease-in-out infinite alternate; }
+  .mug > path:last-child { animation: vapeur 2.8s ease-in-out infinite; }
+  .plant svg > path:first-child { transform-origin: 45px 100px; animation: brise 3.4s ease-in-out infinite alternate; }
+  /* Le jardin : la brise ne tombe pas. */
+  [data-theme='jardin'] :is(.plot.lus svg, .tiny, .big-flower, .hero .big-stage) { transform-origin: 50% 100%; animation: brise 2.6s ease-in-out infinite alternate; }
+  [data-theme='jardin'] .covers li:nth-child(2n) svg, .tiny:nth-child(2n) { animation-delay: -1.1s; } [data-theme='jardin'] .covers li:nth-child(3n) svg, .tiny:nth-child(3n) { animation-delay: -1.9s; }
+  .plot.en-cours svg > path:nth-child(-n + 3) { transform-origin: 30px 58px; animation: brise 2.4s ease-in-out infinite alternate; }
+  .meadow::before { animation: soleil 4s ease-in-out infinite alternate; }
+  .wild { position: absolute; inset: 0; } .hero-art .wild { inset: -90px 0 0; }
+  .butterfly { position: absolute; left: 0; top: 0; width: 30px; animation: papillon 15s ease-in-out infinite; } [data-nuit] .butterfly { display: none; }
+  .wild i { display: none; position: absolute; width: 7px; height: 7px; border-radius: 50%; background: #F9F3A0; box-shadow: 0 0 12px 5px #F3EB7A88; animation: luciole 7s ease-in-out infinite; } [data-nuit] .wild i { display: block; }
+  /* Les signes posés sur une couverture. */
+  .sign.plaque { transform-origin: 50% 80px; animation: balance 3.4s ease-in-out infinite alternate; } .sign.mark .sprig { transform-origin: 50% 100%; animation: brise 3s ease-in-out infinite alternate; }
+}
+@keyframes poussiere { from { transform: translate(0, 104vh); opacity: 0; } 20%, 80% { opacity: .45; } 50% { transform: translate(26px, 50vh); } to { transform: translate(-10px, 0); opacity: 0; } }
+@keyframes petale { from { transform: translate(0, 0) rotate(0); opacity: 0; } 10%, 85% { opacity: .5; } 50% { transform: translate(40px, 54vh) rotate(200deg); } to { transform: translate(-20px, 106vh) rotate(420deg); opacity: 0; } }
+@keyframes balance { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+@keyframes pendule { from { transform: rotate(-24deg); } to { transform: rotate(24deg); } }
+@keyframes tour { to { transform: rotate(360deg); } }
+@keyframes ecrire { from { stroke-dashoffset: 1; opacity: 1; } 55%, 82% { stroke-dashoffset: 0; opacity: 1; } 94%, to { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes plume { from { offset-distance: 0%; transform: none; } 55% { offset-distance: 100%; transform: none; } 70%, 82% { offset-distance: 100%; transform: translate(4px, -8px); } to { offset-distance: 0%; transform: none; } }
+@keyframes brise { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
+@keyframes abeille { from, to { transform: translate(0, 0); } 20% { transform: translate(26px, 10px); } 40% { transform: translate(44px, -2px); } 60% { transform: translate(12px, 22px); } 80% { transform: translate(-34px, 8px); } }
+@keyframes flotte { from { transform: translateY(0); } to { transform: translateY(16px); } }
+@keyframes tamponne { from, 30%, 62%, to { transform: none; } 44%, 48% { transform: translateY(13px); } }
+@keyframes encre { from, 44% { opacity: 0; } 45%, 86% { opacity: 1; } to { opacity: 0; } }
+@keyframes curseur { from, 11%, 22% { opacity: 1; } 5.5%, 16.5%, 27.5%, to { opacity: 0; } }
+@keyframes anneau { from { transform: scale(.94); opacity: .9; } to { transform: scale(1.3); opacity: 0; } }
+@keyframes respire { to { transform: scaleY(1.05); } }
+@keyframes queue { from { transform: rotate(-7deg); } to { transform: rotate(6deg); } }
+@keyframes lampe { from { opacity: 1; } 40% { opacity: .78; } 60% { opacity: .95; } to { opacity: .7; } }
+@keyframes vapeur { from { transform: translateY(7px); opacity: 0; } 50% { opacity: 1; } to { transform: translateY(-7px); opacity: 0; } }
+@keyframes soleil { to { transform: scale(1.09); } }
+@keyframes papillon { from { transform: translate(-40px, 70px) rotate(-10deg); } 22% { transform: translate(24vw, 20px) rotate(14deg); } 42% { transform: translate(44vw, 66px) rotate(-12deg); } 62% { transform: translate(70vw, 14px) rotate(12deg); } 80%, to { transform: translate(110vw, 40px) rotate(-8deg); } }
+@keyframes luciole { from, to { transform: translate(0, 0); opacity: 0; } 25% { transform: translate(18px, -14px); opacity: 1; } 50% { transform: translate(-8px, -24px); opacity: .25; } 75% { transform: translate(-22px, 6px); opacity: 1; } }
+
+/* Ce qui reste sur la couverture d'un livre lu, dans les thèmes simples. */
+.signed { display: contents; } .hero .signed:has(.sign) { display: block; position: relative; flex: none; }
+.sign { position: absolute; z-index: 1; inset: 0; pointer-events: none; }
+.sign.band b { position: absolute; inset: auto -3px 60px; padding: 8px 0 9px; background: #1D4A3C; color: #FFFDF8; text-align: center; font: 400 18px/1.2 'Young Serif', Georgia, serif; box-shadow: 0 2px 5px #0006, inset 0 2px 0 #F0B04A, inset 0 -2px 0 #F0B04A; }
+.sign.plaque svg { position: absolute; top: 74px; width: 100%; } .sign.plaque p { position: absolute; left: 12px; right: 12px; top: 112px; height: 58px; display: grid; place-items: center; border-radius: 7px; background: repeating-linear-gradient(3deg, #C98B50 0 7px, #BE8046 7px 10px); box-shadow: inset 0 0 0 2px #8A5229, 0 4px 9px #0007; } .sign.plaque b { font: 400 34px/1 'Young Serif', Georgia, serif; color: #35190A; }
+.sign.ink { width: 100%; height: 100%; overflow: visible; } .sign.ink path { fill: none; stroke: #C2261F; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; } .sign.ink path + path { stroke-width: 8; } [data-nuit] .sign.ink path { stroke: #FF8B80; }
+.sign.mark { inset: -12px auto auto 96px; width: 38px; }
+
+/* Le tampon, la fleur et les signes attendent la fermeture du panneau « Livre terminé ! ». */
+[data-fin] :is(.stamp.big, .big-flower, .sign) { visibility: hidden; }

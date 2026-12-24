@@ -30,6 +30,12 @@ function open() {
   document.body.append(layer);
   return layer;
 }
+/** Retient les appuis tant qu'un décor cache l'écran ; rend de quoi les laisser passer. */
+export function shield() {
+  const own = layer;
+  own?.classList.add('shield');
+  return () => own?.classList.remove('shield');
+}
 /** `start` à false : la scène se joue dans la couche déjà ouverte par un changement d'écran. */
 export async function perform(scene: () => Promise<unknown>, start = true) {
   if (start) open();
@@ -128,6 +134,10 @@ function copyScreen() {
   for (const node of copy.querySelectorAll('[name], [id], [loading]')) for (const name of ['name', 'id', 'loading']) node.removeAttribute(name);
   open().append(copy);
   layer!.classList.add('shield');
+  // Le décor vivant de la copie reprend au même instant, sans saut.
+  const living = (root: Element) => root.getAnimations({ subtree: true }).filter((animation) => animation instanceof CSSAnimation);
+  const [before, after] = [living(app()), living(copy)];
+  if (before.length === after.length) after.forEach((animation, i) => (animation.currentTime = before[i]!.currentTime));
   const rows = all('.covers');
   copy.querySelectorAll('.covers').forEach((row, i) => {
     row.scrollLeft = rows[i]!.scrollLeft;

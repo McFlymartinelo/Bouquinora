@@ -4,7 +4,7 @@ import { addByHand, audit, catalogues, signUp, visitor } from './outils';
 
 const DIR = process.env.CAPTURES;
 const COPY = process.env.COPIE;
-test.use({ serviceWorkers: 'block' });
+test.use({ serviceWorkers: 'block', contextOptions: { reducedMotion: 'no-preference' } });
 
 /** Chaque écran, dans chaque thème, en clair et en sombre, puis avec un texte doublé sur un écran étroit. */
 for (const theme of ['librairie', 'bois', 'page', 'lavande', 'salon', 'format', 'fichier', 'jardin', 'noel'])

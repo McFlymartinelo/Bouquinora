@@ -19,6 +19,8 @@ export default defineConfig({
     channel: 'chrome', baseURL: address ?? 'http://localhost:4188', locale: 'fr-FR', timezoneId: 'Europe/Paris',
     // Largeur et hauteur du OnePlus Nord 4 dans Chrome, à peu près.
     viewport: { width: 412, height: 860 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2, trace: 'retain-on-failure',
+    // Les parcours n'attendent pas les scènes ; scenes.spec.ts et ecrans.spec.ts les jouent.
+    contextOptions: { reducedMotion: 'reduce' },
   },
   webServer: address ? undefined : { command: 'node server/index.ts', url: 'http://localhost:4188/api/status', env: { PORT: '4188', DATA_DIR: process.env.E2E_DATA, PUBLIC_URL: 'http://localhost:4188' }, reuseExistingServer: false },
 });

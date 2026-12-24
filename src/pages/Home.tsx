@@ -12,6 +12,7 @@ import { ChristmasStage } from '../ui/Noel';
 import { BookRow, ButtonLink, Logo } from '../ui/parts';
 import { touchDecor, welcome } from '../ui/scenes';
 import { Shelves } from '../ui/Shelves';
+import { Ambient } from '../ui/Signs';
 
 /** Entrée du bilan, dès le premier livre lu. */
 function ReadingLink({ books }: { books: Book[] }) {
@@ -62,6 +63,7 @@ export function Home() {
     return (
       <main className="page home">
         <Logo />
+        <Ambient />
         <div className="message">
           <span className="message-icon">{theme === 'noel' ? <ChristmasStage shelf="a-lire" /> : <Icon name="shelf" size={40} />}</span>
           <h1 className="title">Vos étagères vous attendent</h1>
@@ -80,6 +82,7 @@ export function Home() {
     <main className="page home" onClick={({ target, clientX, clientY }) => touchDecor(target as Element, clientX, clientY)}>
       <h1 className="hidden">Mes livres</h1>
       <Logo />
+      <Ambient />
       <div className="search">
         <Icon name="search" />
         <input type="search" aria-label="Chercher dans mes livres" placeholder="Chercher dans mes livres" enterKeyHint="search" autoComplete="off"

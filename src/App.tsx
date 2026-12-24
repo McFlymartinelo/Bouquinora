@@ -7,6 +7,9 @@ import { BookPage, EditPage } from './pages/BookPage';
 import { Home } from './pages/Home';
 import { ReadingPage } from './pages/Reading';
 import { ScanPage } from './pages/ScanPage';
+import { BackupsPage } from './pages/Backups';
+import { DisplayPage } from './pages/Display';
+import { AboutPage, GuidePage } from './pages/Help';
 import { Settings } from './pages/Settings';
 import { ShelfPage } from './pages/ShelfPage';
 import { Icon, type IconName } from './ui/Icon';
@@ -32,7 +35,7 @@ function Layout() {
       <Outlet />
       {!busy && (
         <nav className="nav" aria-label="Menu">
-          <NavLink to="/" end className={() => (pathname === '/reglages' ? '' : 'active')} aria-current={pathname === '/' ? 'page' : undefined}><Icon name="shelf" />Mes livres</NavLink>
+          <NavLink to="/" end className={() => (pathname.startsWith('/reglages') ? '' : 'active')} aria-current={pathname === '/' ? 'page' : undefined}><Icon name="shelf" />Mes livres</NavLink>
           <button type="button" className="nav-add" onClick={add.show}><Icon name="plus" />Ajouter</button>
           <NavLink to="/reglages"><Icon name="settings" />Réglages</NavLink>
         </nav>
@@ -74,6 +77,10 @@ const router = createHashRouter([{
     { path: '/ajouter/choix', element: <ChoicePage /> },
     { path: '/ajouter/manuel', element: <ManualPage /> },
     { path: '/reglages', element: <Settings /> },
+    { path: '/reglages/affichage', element: <DisplayPage /> },
+    { path: '/reglages/sauvegardes', element: <BackupsPage /> },
+    { path: '/reglages/mode-emploi', element: <GuidePage /> },
+    { path: '/reglages/a-propos', element: <AboutPage /> },
     { path: '/compte', element: <AccountPage /> },
     { path: '/compte/creer', element: <SignUpPage /> },
     { path: '/compte/connexion', element: <LoginPage /> },

@@ -42,11 +42,11 @@ test('les livres passent d’un téléphone à l’autre, même après une coupu
   await page.getByLabel('Mon commentaire').fill('Écrit sans réseau');
   await expect(page.getByText('Commentaire enregistré')).toBeVisible();
   await page.getByRole('link', { name: 'Réglages' }).click();
-  await expect(page.getByText(/Internet ne répond pas\. Vos changements sont gardés/)).toBeVisible();
+  await expect(page.getByText(/Vos changements sont gardés/)).toBeVisible();
   await second.page.getByRole('link', { name: 'Réglages' }).click();
   await second.page.waitForTimeout(2500);
   await context.setOffline(false);
-  await expect(page.getByText(/Vos livres sont dans votre compte/)).toBeVisible();
+  await expect(page.getByText('Votre livre est à l’abri')).toBeVisible();
   await page.getByRole('link', { name: 'Mes livres' }).click();
   await page.getByRole('link', { name: /L'anomalie/ }).click();
   await expect(page.getByText('5 sur 5', { exact: true })).toBeVisible();
@@ -60,7 +60,7 @@ test('les livres passent d’un téléphone à l’autre, même après une coupu
 test('déconnexion : les livres quittent le téléphone, puis reviennent', async ({ page, context }) => {
   await addByHand(page, 'Rue des Glycines', 'Odile Marchenoir', 'À lire');
   const email = await signUp(page);
-  await page.getByRole('link', { name: 'Gérer mon compte' }).click();
+  await page.getByRole('link', { name: /^Mon compte/ }).click();
   await page.getByRole('button', { name: 'Se déconnecter' }).click();
   await context.setOffline(true);
   await page.getByRole('dialog').getByRole('button', { name: 'Se déconnecter' }).click();
@@ -84,7 +84,7 @@ test('mot de passe changé, session fermée ailleurs, autre compte refusé, comp
   const second = await otherPhone(browser);
   await logIn(second.page, email);
   await expect(second.page.getByText('Vous êtes connecté.')).toBeVisible();
-  await second.page.getByRole('link', { name: 'Gérer mon compte' }).click();
+  await second.page.getByRole('link', { name: /^Mon compte/ }).click();
   await second.page.getByLabel('Mot de passe actuel').fill(PASSWORD);
   await second.page.getByLabel('Nouveau mot de passe').fill('un nouveau secret');
   await second.page.getByRole('button', { name: 'Changer' }).click();
@@ -108,7 +108,7 @@ test('mot de passe changé, session fermée ailleurs, autre compte refusé, comp
   await logIn(page, email, 'un nouveau secret');
   await expect(page.getByText('Vous êtes connecté.')).toBeVisible();
 
-  await page.getByRole('link', { name: 'Gérer mon compte' }).click();
+  await page.getByRole('link', { name: /^Mon compte/ }).click();
   await page.getByRole('button', { name: 'Supprimer mon compte' }).click();
   await page.getByRole('dialog').getByLabel('Mot de passe', { exact: true }).fill('un nouveau secret');
   await page.getByRole('dialog').getByRole('button', { name: 'Supprimer mon compte' }).click();

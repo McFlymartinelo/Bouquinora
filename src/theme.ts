@@ -17,11 +17,32 @@ export const SCENES = [
 ] as const;
 export type Scene = (typeof SCENES)[number]['id'];
 export type Theme = (typeof THEMES)[number]['id'] | Scene;
+export const isScene = (theme: Theme): theme is Scene => SCENES.some(({ id }) => id === theme);
 
-const KEY = 'bouquinora-theme';
+/** Clair ou sombre : comme le téléphone, ou toujours pareil. */
+export type Mode = 'auto' | 'clair' | 'sombre';
+
+const KEYS = { theme: 'bouquinora-theme', mode: 'bouquinora-mode', decors: 'bouquinora-decors' } as const;
 const root = document.documentElement;
 const listeners = new Set<() => void>();
 const current = (): Theme => [...THEMES, ...SCENES].find((t) => t.id === root.dataset.theme)?.id ?? 'librairie';
+
+function read(key: keyof typeof KEYS) {
+  try {
+    return localStorage.getItem(KEYS[key]);
+  } catch {
+    return null;
+  }
+}
+function keep(key: keyof typeof KEYS, value: string) {
+  try {
+    localStorage.setItem(KEYS[key], value);
+  } catch {
+    // Stockage refusé : le choix vaut jusqu'à la fermeture.
+  }
+}
+const stored = read('mode');
+let mode: Mode = stored === 'clair' || stored === 'sombre' ? stored : 'auto';
 
 /** Accorde la barre du téléphone au fond de l'écran. */
 function paintBar() {
@@ -29,26 +50,40 @@ function paintBar() {
   const color = (style.getPropertyValue('--barre') || style.getPropertyValue('--bg')).trim();
   if (color) document.querySelector('meta[name="theme-color"]')?.setAttribute('content', color);
 }
-
-export function setTheme(theme: Theme) {
-  root.dataset.theme = theme;
+function paint() {
+  root.toggleAttribute('data-nuit', mode === 'sombre' || (mode === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches));
   paintBar();
-  try {
-    localStorage.setItem(KEY, theme);
-  } catch {
-    // Stockage refusé : le thème vaut jusqu'à la fermeture.
-  }
   listeners.forEach((notify) => notify());
 }
 
-export const useTheme = () =>
-  useSyncExternalStore((notify) => {
-    listeners.add(notify);
-    return () => listeners.delete(notify);
-  }, current);
+export function setTheme(theme: Theme) {
+  root.dataset.theme = theme;
+  keep('theme', theme);
+  paint();
+}
+export function setMode(next: Mode) {
+  mode = next;
+  keep('mode', next);
+  paint();
+}
+export function setCalm(calm: boolean) {
+  root.toggleAttribute('data-calme', calm);
+  keep('decors', calm ? 'calmes' : 'animes');
+  paint();
+}
+
+const subscribe = (notify: () => void) => {
+  listeners.add(notify);
+  return () => listeners.delete(notify);
+};
+export const useTheme = () => useSyncExternalStore(subscribe, current);
+export const useMode = () => useSyncExternalStore(subscribe, () => mode);
+/** Vrai quand l'écran est en sombre, quelle qu'en soit la raison. */
+export const useNight = () => useSyncExternalStore(subscribe, () => root.hasAttribute('data-nuit'));
+export const useCalm = () => useSyncExternalStore(subscribe, () => root.hasAttribute('data-calme'));
 
 export function startTheme() {
   root.dataset.theme = current();
-  paintBar();
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paintBar);
+  paint();
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paint);
 }

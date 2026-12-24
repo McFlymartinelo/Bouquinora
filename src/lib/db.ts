@@ -10,7 +10,7 @@ export interface LocalAccount { id: string; email: string; cursor: number; synce
 export interface Schema extends DBSchema {
   books: { key: string; value: Book };
   covers: { key: string; value: Blob };
-  /** changedAt : dernier changement ; backupAt : dernière sauvegarde ; reminderAt : rappel reporté jusque-là. */
+  /** changedAt : dernier changement ; backupAt : dernière sauvegarde ; reminderAt : rappel reporté jusque-là ; reminderOff : 1 si le rappel est coupé. */
   meta: { key: string; value: number };
   sync: { key: string; value: SyncRecord };
   account: { key: 'me'; value: LocalAccount };

@@ -34,6 +34,14 @@ Vous gagnez des badges de deux façons :
 
 Pour qu'un livre compte dans un mois, sa fiche doit avoir une date dans **Terminé le**.
 
+## Changer les couleurs
+
+1. Touchez **Réglages**, puis **Thème**.
+2. Touchez un thème : l'aperçu le montre avec vos livres.
+3. Plus bas, choisissez **Toujours clair** ou **Toujours sombre** si vous ne voulez pas suivre le téléphone.
+
+Si les décors qui bougent vous gênent, coupez **Décors animés** au même endroit.
+
 ## Garder vos livres en ligne
 
 Avec un compte, vous retrouvez vos livres si vous changez de téléphone. Ce n'est pas obligatoire.
@@ -46,6 +54,6 @@ Sur un nouveau téléphone, installez Bouquinora et touchez **J'ai déjà un com
 
 ## Sans compte
 
-Une fois par mois, touchez **Réglages**, puis **Sauvegarder mes livres**. Le fichier va dans les **Téléchargements** du téléphone. Envoyez-le à un proche ou copiez-le ailleurs : s'il reste seulement sur le téléphone, il sera perdu avec lui.
+Une fois par mois, touchez **Réglages**, puis **Mes sauvegardes**, puis **Sauvegarder mes livres**. Le fichier va dans les **Téléchargements** du téléphone. Envoyez-le à un proche ou copiez-le ailleurs : s'il reste seulement sur le téléphone, il sera perdu avec lui.
 
 **Sans compte ni sauvegarde, ne désinstallez pas l'application et n'effacez pas les données de Chrome : vos livres seraient perdus.**

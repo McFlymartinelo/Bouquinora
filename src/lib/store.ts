@@ -9,10 +9,12 @@ interface State {
   changedAt: number;
   backupAt: number;
   reminderAt: number;
+  /** 1 : le rappel de sauvegarde est coupé. */
+  reminderOff: number;
   /** Une écriture a échoué : à signaler, rien ne doit se perdre en silence. */
   saveFailed: boolean;
 }
-let state: State = { status: 'loading', books: [], changedAt: 0, backupAt: 0, reminderAt: 0, saveFailed: false };
+let state: State = { status: 'loading', books: [], changedAt: 0, backupAt: 0, reminderAt: 0, reminderOff: 0, saveFailed: false };
 let database: Promise<Library> | undefined;
 export const library = () => (database ??= openLibrary());
 
@@ -31,10 +33,10 @@ export const useBook = (id: string | undefined) => useLibrary().books.find((book
 export async function reload() {
   try {
     const db = await library();
-    const [books, changedAt = 0, backupAt = 0, reminderAt = 0] = await Promise.all([
-      db.getAll('books'), db.get('meta', 'changedAt'), db.get('meta', 'backupAt'), db.get('meta', 'reminderAt'),
+    const [books, changedAt = 0, backupAt = 0, reminderAt = 0, reminderOff = 0] = await Promise.all([
+      db.getAll('books'), db.get('meta', 'changedAt'), db.get('meta', 'backupAt'), db.get('meta', 'reminderAt'), db.get('meta', 'reminderOff'),
     ]);
-    publish({ status: 'ready', books, changedAt, backupAt, reminderAt });
+    publish({ status: 'ready', books, changedAt, backupAt, reminderAt, reminderOff });
   } catch (error) {
     console.error(error);
     publish({ status: 'error' });
@@ -100,17 +102,18 @@ export const restore = (plan: ImportPlan, replaceDifferent: boolean) => guard(as
   return count;
 });
 
-async function setMeta(key: 'backupAt' | 'reminderAt', value: number) {
+async function setMeta(key: 'backupAt' | 'reminderAt' | 'reminderOff', value: number) {
   await (await library()).put('meta', value, key);
   publish({ [key]: value });
 }
 export const markBackup = (time: number) => setMeta('backupAt', time);
 export const snoozeReminder = () => setMeta('reminderAt', Date.now() + 7 * DAY);
+export const setReminder = (on: boolean) => setMeta('reminderOff', on ? 0 : 1);
 
 const DAY = 86_400_000;
 /** Vrai après 30 jours sans copie, si quelque chose a changé depuis. */
-export function needsBackup(s: Pick<State, 'books' | 'changedAt' | 'backupAt' | 'reminderAt'>, now = Date.now()) {
-  if (!s.books.length || s.changedAt <= s.backupAt || now < s.reminderAt) return false;
+export function needsBackup(s: Pick<State, 'books' | 'changedAt' | 'backupAt' | 'reminderAt' | 'reminderOff'>, now = Date.now()) {
+  if (s.reminderOff || !s.books.length || s.changedAt <= s.backupAt || now < s.reminderAt) return false;
   const since = s.backupAt || Math.min(...s.books.map((book) => book.addedAt));
   return now - since > 30 * DAY;
 }

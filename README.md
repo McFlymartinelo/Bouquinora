@@ -2,7 +2,7 @@
 
 Bibliothèque personnelle installable sur Android (PWA). Les livres sont enregistrés sur le téléphone. Un compte, facultatif, en garde une copie sur le serveur et la partage entre appareils.
 
-Pour la personne qui l'utilise : [GUIDE.md](GUIDE.md).
+Pour la personne qui l'utilise : [GUIDE.md](GUIDE.md). L'application affiche ce même fichier dans Réglages, « Mode d'emploi » : titres `##`, paragraphes, listes et gras seulement.
 
 ## Lancer
 
@@ -98,7 +98,7 @@ Pour changer la structure des données, ajoutez une étape à la fin de `UPGRADE
 ## Repères
 
 - `server/` : comptes et livres (Node et SQLite). `src/lib/sync.ts` : synchronisation. Si deux appareils changent la même fiche, les changements sont réunis champ par champ.
-- `src/lib` : logique sans interface. `src/pages` : écrans. `src/themes.css` : toutes les couleurs. `src/ambiances.css` et `src/ui/Decor.tsx` : formes et dessins des ambiances ; ceux de Noël sont dans `src/ui/Noel.tsx`.
+- `src/lib` : logique sans interface. `src/pages` : écrans. `src/themes.css` : toutes les couleurs. `public/theme.js` : thème, clair ou sombre et décors, appliqués avant l'affichage. `src/ambiances.css` et `src/ui/Decor.tsx` : formes et dessins des ambiances ; ceux de Noël sont dans `src/ui/Noel.tsx`.
 - `src/lib/reading.ts` : bilan et badges, calculés à partir des livres. Les paliers sont dans `LEVELS`. Seule la liste des badges déjà fêtés est gardée, sur chaque téléphone.
 - `identite-visuelle/` : fichiers d'origine, à ne pas modifier.
 - Informations sur les livres : catalogue de la BnF (Licence Ouverte), complété par Open Library. Google Books est écarté, car il demande une clé qui serait visible dans le navigateur.

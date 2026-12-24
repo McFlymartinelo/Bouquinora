@@ -107,11 +107,12 @@ test('une mise à jour de la base garde les livres, et un échec ne change rien'
 test('rappel : plus de 30 jours, seulement si quelque chose a changé', () => {
   const day = 86_400_000;
   const books = [make('Un', '', { addedAt: 0 })];
-  const state = { books, changedAt: 5 * day, backupAt: 2 * day, reminderAt: 0 };
+  const state = { books, changedAt: 5 * day, backupAt: 2 * day, reminderAt: 0, reminderOff: 0 };
   expect(needsBackup(state, 31 * day)).toBe(false);
   expect(needsBackup(state, 33 * day)).toBe(true);
   expect(needsBackup({ ...state, changedAt: day }, 90 * day)).toBe(false);
   expect(needsBackup({ ...state, backupAt: 0 }, 31 * day)).toBe(true);
   expect(needsBackup({ ...state, reminderAt: 40 * day }, 33 * day)).toBe(false);
   expect(needsBackup({ ...state, books: [] }, 90 * day)).toBe(false);
+  expect(needsBackup({ ...state, reminderOff: 1 }, 90 * day)).toBe(false);
 });

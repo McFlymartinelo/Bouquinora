@@ -66,7 +66,7 @@ export function Home() {
           <div className="stack actions">
             <ButtonLink to="/ajouter/scanner" icon="scan">Ajouter mon premier livre</ButtonLink>
             {!account && <ButtonLink to="/compte/connexion" look="alt">J’ai déjà un compte</ButtonLink>}
-            <ButtonLink to="/reglages" look="text" icon="load">J’ai déjà une sauvegarde</ButtonLink>
+            <ButtonLink to="/reglages/sauvegardes" look="text" icon="load">J’ai déjà une sauvegarde</ButtonLink>
           </div>
         </div>
       </main>
@@ -96,7 +96,7 @@ export function Home() {
           {needsBackup({ ...library, backupAt: Math.max(library.backupAt, account?.syncedAt ?? 0) }) && (
             <div className="reminder">
               <Icon name="info" />
-              <p><b>Pensez à sauvegarder vos livres</b><Link to="/reglages">Sauvegarder</Link></p>
+              <p><b>Pensez à sauvegarder vos livres</b><Link to="/reglages/sauvegardes">Sauvegarder</Link></p>
               <button type="button" aria-label="Me le rappeler plus tard" onClick={() => void snoozeReminder()}><Icon name="close" /></button>
             </div>
           )}

@@ -5,7 +5,7 @@ import { useCover } from '../lib/store';
 import logoDark from '../assets/logos/bouquinora-logo-horizontal-fond-sombre.svg';
 import logoWhite from '../assets/logos/bouquinora-logo-horizontal-blanc.svg';
 import logo from '../assets/logos/bouquinora-logo-horizontal.svg';
-import { useTheme } from '../theme';
+import { useNight, useTheme } from '../theme';
 import { Stage } from './Decor';
 import { Icon, type IconName, Star } from './Icon';
 import { ChristmasStage } from './Noel';
@@ -13,14 +13,10 @@ import { useBack } from './navigation';
 
 export function Logo() {
   const theme = useTheme();
+  const night = useNight();
   // Ces ambiances ont un fond foncé même en plein jour.
-  const only = theme === 'salon' ? logoDark : theme === 'format' || theme === 'fichier' ? logoWhite : null;
-  return (
-    <picture className="logo">
-      {!only && <source srcSet={logoDark} media="(prefers-color-scheme: dark)" />}
-      <img src={only ?? logo} alt="Bouquinora" width={167} height={32} />
-    </picture>
-  );
+  const src = theme === 'format' || theme === 'fichier' ? logoWhite : theme === 'salon' || night ? logoDark : logo;
+  return <span className="logo"><img src={src} alt="Bouquinora" width={167} height={32} /></span>;
 }
 
 type Look = 'main' | 'alt' | 'text';

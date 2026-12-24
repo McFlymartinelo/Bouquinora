@@ -27,7 +27,7 @@ test('ajoute de vrais livres par ISBN', async ({ page }, info) => {
     lines.push(`${isbn} : ${start.replace(/\n+/g, ' | ')} | couverture ${cover ? 'oui' : 'non'} | résumé ${summary ? 'oui' : 'non'}`);
   }
   console.log(lines.join('\n'));
-  await page.goto('./#/reglages');
+  await page.goto('./#/reglages/sauvegardes');
   const download = page.waitForEvent('download');
   await page.getByRole('button', { name: /Sauvegarder mes/ }).click();
   await (await download).saveAs(process.env.COPIE ?? info.outputPath('copie.json'));

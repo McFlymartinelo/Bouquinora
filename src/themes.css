@@ -1,5 +1,6 @@
 /* Toutes les couleurs de l'application. Pour en changer, il suffit de modifier ce fichier.
-   Chaque thème a une version claire, puis une version sombre suivie selon le réglage du téléphone. */
+   Chaque thème a une version claire, puis une version sombre. `data-nuit`, posé sur la page par theme.js, choisit la sombre.
+   `:where` garde la même priorité aux deux versions : la seconde l'emporte parce qu'elle vient après. */
 
 /* Communs à tous les thèmes : les statuts de la marque. */
 [data-theme] {
@@ -11,14 +12,12 @@
   --rayon: 14px;
   --planche: var(--sep);
 }
-@media (prefers-color-scheme: dark) {
-  [data-theme] {
-    color-scheme: dark;
-    --a-lire: #F0C272; --a-lire-fond: #3F3015;
-    --en-cours: #F4AC8F; --en-cours-fond: #47281C;
-    --lus: #9CCDB4; --lus-fond: #20382E;
-    --plaque: #1B1613;
-  }
+:where([data-nuit], [data-nuit] *)[data-theme] {
+  color-scheme: dark;
+  --a-lire: #F0C272; --a-lire-fond: #3F3015;
+  --en-cours: #F4AC8F; --en-cours-fond: #47281C;
+  --lus: #9CCDB4; --lus-fond: #20382E;
+  --plaque: #1B1613;
 }
 
 /* Librairie : la palette du guide de marque. */
@@ -26,11 +25,9 @@
   --bg: #FBF4E6; --card: #FFFDF8; --sep: #EFE3CC; --line: #8F7A5E; --ink: #2B211A; --soft: #65564A;
   --act: #1D4A3C; --act-press: #143529; --on: #FFFDF8; --star: #C4761B;
 }
-@media (prefers-color-scheme: dark) {
-  [data-theme='librairie'] {
-    --bg: #1B1613; --card: #27201B; --sep: #3A3029; --line: #8F7E6D; --ink: #F5EBDA; --soft: #C9BAA7;
-    --act: #9CCDB4; --act-press: #C0E2D0; --on: #10281F; --star: #F0B04A;
-  }
+:where([data-nuit], [data-nuit] *)[data-theme='librairie'] {
+  --bg: #1B1613; --card: #27201B; --sep: #3A3029; --line: #8F7E6D; --ink: #F5EBDA; --soft: #C9BAA7;
+  --act: #9CCDB4; --act-press: #C0E2D0; --on: #10281F; --star: #F0B04A;
 }
 
 /* Étagères en bois : chêne clair le jour, noyer la nuit. */
@@ -39,12 +36,10 @@
   --act: #6B2F14; --act-press: #4A1F0C; --on: #FFF6E4; --star: #A85A0A;
   --rayon: 8px; --planche: linear-gradient(#C98B50, #A9683A 25%, #7F4B24);
 }
-@media (prefers-color-scheme: dark) {
-  [data-theme='bois'] {
-    --bg: #2C1A0F; --card: #3D2616; --sep: #5A3A22; --line: #A58460; --ink: #FFF1DA; --soft: #DCC3A0;
-    --act: #FFD27A; --act-press: #FFE3AC; --on: #2E1606; --star: #FFC14D;
-    --planche: linear-gradient(#9A6437, #744621 25%, #512E14);
-  }
+:where([data-nuit], [data-nuit] *)[data-theme='bois'] {
+  --bg: #2C1A0F; --card: #3D2616; --sep: #5A3A22; --line: #A58460; --ink: #FFF1DA; --soft: #DCC3A0;
+  --act: #FFD27A; --act-press: #FFE3AC; --on: #2E1606; --star: #FFC14D;
+  --planche: linear-gradient(#9A6437, #744621 25%, #512E14);
 }
 
 /* Page blanche : le moins de couleur possible autour des couvertures. */
@@ -53,12 +48,10 @@
   --act: #1D4A3C; --act-press: #143529; --on: #FFFFFF; --star: #B96A12;
   --plaque: #FFFFFF; --rayon: 10px;
 }
-@media (prefers-color-scheme: dark) {
-  [data-theme='page'] {
-    --bg: #0E0F11; --card: #1B1D21; --sep: #303339; --line: #858D99; --ink: #F3F4F6; --soft: #B6BCC6;
-    --act: #F3F4F6; --act-press: #FFFFFF; --on: #14171C; --star: #F0B04A;
-    --plaque: #1B1613;
-  }
+:where([data-nuit], [data-nuit] *)[data-theme='page'] {
+  --bg: #0E0F11; --card: #1B1D21; --sep: #303339; --line: #858D99; --ink: #F3F4F6; --soft: #B6BCC6;
+  --act: #F3F4F6; --act-press: #FFFFFF; --on: #14171C; --star: #F0B04A;
+  --plaque: #1B1613;
 }
 
 /* Lavande : doux et arrondi. */
@@ -66,11 +59,9 @@
   --bg: #F5F0FC; --card: #FFFFFF; --sep: #E2D7F3; --line: #7F6FA0; --ink: #2A1B45; --soft: #5C4D78;
   --act: #5B3A9E; --act-press: #432878; --on: #FFFFFF; --star: #B5600F; --rayon: 24px;
 }
-@media (prefers-color-scheme: dark) {
-  [data-theme='lavande'] {
-    --bg: #1B1426; --card: #281E38; --sep: #3D2F54; --line: #8F7FAD; --ink: #F3ECFF; --soft: #C9BBE0;
-    --act: #C9B0FF; --act-press: #DDCCFF; --on: #24104A; --star: #F0B04A;
-  }
+:where([data-nuit], [data-nuit] *)[data-theme='lavande'] {
+  --bg: #1B1426; --card: #281E38; --sep: #3D2F54; --line: #8F7FAD; --ink: #F3ECFF; --soft: #C9BBE0;
+  --act: #C9B0FF; --act-press: #DDCCFF; --on: #24104A; --star: #F0B04A;
 }
 
 /* Les ambiances changent aussi les formes et les décors : voir ambiances.css.
@@ -85,12 +76,10 @@
   --motif: #28604E; --bois: #A9683A; --bois-clair: #C98B50; --bois-ombre: #7F4B24; --niche: #3A1F10; --plaque: transparent;
   --papier: #FBF4E6; --encre: #2B211A; --encre-douce: #65564A;
 }
-@media (prefers-color-scheme: dark) {
-  [data-theme='salon'] {
-    --bg: #10271F; --card: #0B1C16; --sep: #1C3C31; --line: #7C9E8E;
-    --motif: #17372C; --bois: #744621; --bois-clair: #9A6437; --bois-ombre: #512E14; --niche: #22110A; --plaque: transparent;
-    --papier: #2E241C; --encre: #F5EBDA; --encre-douce: #C9BAA7;
-  }
+:where([data-nuit], [data-nuit] *)[data-theme='salon'] {
+  --bg: #10271F; --card: #0B1C16; --sep: #1C3C31; --line: #7C9E8E;
+  --motif: #17372C; --bois: #744621; --bois-clair: #9A6437; --bois-ombre: #512E14; --niche: #22110A; --plaque: transparent;
+  --papier: #2E241C; --encre: #F5EBDA; --encre-douce: #C9BAA7;
 }
 
 /* Grand format : de grands aplats, et la fiche prend la couleur du livre. */
@@ -99,12 +88,10 @@
   --act: #2340C7; --act-press: #182E94; --on: #FFFFFF; --star: #B0590B; --rayon: 26px; --barre: #2340C7; --plaque: transparent;
   --bande-1: #2340C7; --bande-2: #FFB9CF; --bande-3: #FFC93C; --bande-encre: #14163A;
 }
-@media (prefers-color-scheme: dark) {
-  [data-theme='format'] {
-    --bg: #0E1030; --card: #1B1E4A; --sep: #2A2E66; --line: #8A90CC; --ink: #FFFFFF; --soft: #C9CDF2;
-    --act: #FFC93C; --act-press: #FFDB7D; --on: #14163A; --star: #FFC93C; --barre: #1A2C85; --plaque: transparent;
-    --bande-1: #1A2C85; --bande-2: #7A2449; --bande-3: #6A4A00; --bande-encre: #FFFFFF;
-  }
+:where([data-nuit], [data-nuit] *)[data-theme='format'] {
+  --bg: #0E1030; --card: #1B1E4A; --sep: #2A2E66; --line: #8A90CC; --ink: #FFFFFF; --soft: #C9CDF2;
+  --act: #FFC93C; --act-press: #FFDB7D; --on: #14163A; --star: #FFC93C; --barre: #1A2C85; --plaque: transparent;
+  --bande-1: #1A2C85; --bande-2: #7A2449; --bande-3: #6A4A00; --bande-encre: #FFFFFF;
 }
 
 /* Le fichier : fiches cartonnées, onglets et tampons, dans un meuble bleu pétrole. */
@@ -114,13 +101,11 @@
   --meuble: #2B5A66; --meuble-ombre: #17363E; --tampon: #C2261F; --marge: #E58A84; --regle: #A9C9DE; --stylo: #1D3FA0;
   --onglet-1: #F6C945; --onglet-2: #F4A08E; --onglet-3: #9CCBEA;
 }
-@media (prefers-color-scheme: dark) {
-  [data-theme='fichier'] {
-    --bg: #1D2329; --card: #293139; --sep: #37424C; --line: #8794A1; --ink: #EEF1F4; --soft: #B9C2CC;
-    --act: #8FCBDB; --act-press: #B8E0EA; --on: #0E2229; --star: #FF8B80; --barre: #11282F; --plaque: transparent;
-    --meuble: #11282F; --meuble-ombre: #0A1A1F; --tampon: #FF8B80; --marge: #8A4A47; --regle: #3E5361; --stylo: #A9C2FF;
-    --onglet-1: #D9AE30; --onglet-2: #D98573; --onglet-3: #7DAFD0;
-  }
+:where([data-nuit], [data-nuit] *)[data-theme='fichier'] {
+  --bg: #1D2329; --card: #293139; --sep: #37424C; --line: #8794A1; --ink: #EEF1F4; --soft: #B9C2CC;
+  --act: #8FCBDB; --act-press: #B8E0EA; --on: #0E2229; --star: #FF8B80; --barre: #11282F; --plaque: transparent;
+  --meuble: #11282F; --meuble-ombre: #0A1A1F; --tampon: #FF8B80; --marge: #8A4A47; --regle: #3E5361; --stylo: #A9C2FF;
+  --onglet-1: #D9AE30; --onglet-2: #D98573; --onglet-3: #7DAFD0;
 }
 
 /* Le jardin : des graines à lire, des pousses en cours, une fleur par livre lu. */
@@ -129,12 +114,10 @@
   --act: #1F6B3D; --act-press: #164E2C; --on: #FFFFFF; --star: #D93A2B; --rayon: 20px; --barre: #BFE6F7; --plaque: transparent;
   --ciel: #BFE6F7; --colline: #8FCB6B; --pre: #5DAE57; --soleil: #F7C531; --serre: #FFF3C4; --terre: #6B4028;
 }
-@media (prefers-color-scheme: dark) {
-  [data-theme='jardin'] {
-    --bg: #12271F; --card: #1B382C; --sep: #28503F; --line: #7FA58E; --ink: #EFFBE4; --soft: #BFD8C4;
-    --act: #A8E08A; --act-press: #C8F0B2; --on: #12271F; --star: #FF8A7A; --barre: #16264A; --plaque: transparent;
-    --ciel: #16264A; --colline: #1F4A38; --pre: #173A2A; --soleil: #F3EBC8; --serre: #2E2A1C; --terre: #2E1B11;
-  }
+:where([data-nuit], [data-nuit] *)[data-theme='jardin'] {
+  --bg: #12271F; --card: #1B382C; --sep: #28503F; --line: #7FA58E; --ink: #EFFBE4; --soft: #BFD8C4;
+  --act: #A8E08A; --act-press: #C8F0B2; --on: #12271F; --star: #FF8A7A; --barre: #16264A; --plaque: transparent;
+  --ciel: #16264A; --colline: #1F4A38; --pre: #173A2A; --soleil: #F3EBC8; --serre: #2E2A1C; --terre: #2E1B11;
 }
 
 /* Noël : dehors le village sous la neige, dedans la cheminée, le sapin et les cadeaux. Le matin, puis la veillée. */
@@ -144,11 +127,9 @@
   --ciel: #B9D6EA; --ciel-bas: #E4EFF5; --colline: #CFE0EA; --neige: #FFFFFF; --fenetre: #FFD66B; --traineau: #5A2A33;
   --mur: #A32638; --mur-raie: #AE3244; --sapin: #1F6B45; --pierre: #DDD6CF; --joint: #B9AFA6; --manteau: #F7F3EE; --sol: #7A4A2A; --sol-joint: #653A1F;
 }
-@media (prefers-color-scheme: dark) {
-  [data-theme='noel'] {
-    --bg: #141C33; --card: #1F2A47; --sep: #2C3959; --line: #8794B5; --ink: #F4F7FF; --soft: #C0CAE0;
-    --act: #F5CF7A; --act-press: #FFE3A8; --on: #2A1608; --star: #F5CF7A; --barre: #0E1836; --plaque: transparent;
-    --ciel: #0E1836; --ciel-bas: #24386A; --colline: #3A5080; --neige: #C9D8EA; --fenetre: #FFD66B; --traineau: #F4F7FF;
-    --mur: #5A1220; --mur-raie: #641928; --sapin: #1B5237; --pierre: #6F6460; --joint: #51474A; --manteau: #A5968C; --sol: #40230F; --sol-joint: #2E180A;
-  }
+:where([data-nuit], [data-nuit] *)[data-theme='noel'] {
+  --bg: #141C33; --card: #1F2A47; --sep: #2C3959; --line: #8794B5; --ink: #F4F7FF; --soft: #C0CAE0;
+  --act: #F5CF7A; --act-press: #FFE3A8; --on: #2A1608; --star: #F5CF7A; --barre: #0E1836; --plaque: transparent;
+  --ciel: #0E1836; --ciel-bas: #24386A; --colline: #3A5080; --neige: #C9D8EA; --fenetre: #FFD66B; --traineau: #F4F7FF;
+  --mur: #5A1220; --mur-raie: #641928; --sapin: #1B5237; --pierre: #6F6460; --joint: #51474A; --manteau: #A5968C; --sol: #40230F; --sol-joint: #2E180A;
 }

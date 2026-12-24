@@ -1,6 +1,7 @@
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
 import { startAccount } from './lib/account';
+import './lib/install';
 import { reload } from './lib/store';
 import './themes.css';
 import './styles.css';

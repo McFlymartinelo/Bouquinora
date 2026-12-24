@@ -14,7 +14,6 @@
 /* Sans effet sur les thèmes simples : ces enveloppes ne servent qu'aux décors. */
 .hero-art, .sheet-of-paper, .shelves { display: contents; }
 .scene-preview { display: block; width: 100%; border-radius: 8px; }
-.themes h3 { margin: 18px 0 0; }
 .stamp { flex: none; color: var(--tampon); border: 2px solid; border-radius: 4px; padding: 4px 8px 2px; font-size: 1rem; line-height: 1.15; font-weight: 700; text-transform: uppercase; transform: rotate(-4deg); }
 
 :is([data-theme='salon'], [data-theme='format'], [data-theme='jardin'], [data-theme='noel']) .hero { flex-direction: column; align-items: stretch; flex-wrap: nowrap; }
@@ -218,7 +217,7 @@ html[data-theme='fichier'] { background: var(--meuble); }
 [data-theme='noel'] .home:has(.shelves) { padding-bottom: 0; }
 [data-theme='noel'] .search { border-color: transparent; border-radius: 28px; }
 [data-theme='noel'] .home :is(.search, .list, .reminder) { --soft: #455863; }
-@media (prefers-color-scheme: dark) { [data-theme='noel'] .home, [data-theme='noel'] .home :is(.search, .list, .reminder) { --soft: #C0CAE0; } }
+:where([data-nuit])[data-theme='noel'] .home, :where([data-nuit])[data-theme='noel'] .home :is(.search, .list, .reminder) { --soft: #C0CAE0; }
 [data-theme='noel'] .message-icon { background: var(--card); } [data-theme='noel'] .message-icon svg { width: 64px; }
 
 /* Le village : la neige passe derrière la recherche et les maisons. */

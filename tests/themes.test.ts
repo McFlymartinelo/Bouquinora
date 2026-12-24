@@ -14,15 +14,18 @@ const contrast = (a: string, b: string) => {
 /** Couleurs d'un thème : règles communes puis propres, claires puis sombres. */
 function colors(theme: string, dark: boolean) {
   const result: Record<string, string> = {};
-  const night = [...css.matchAll(/@media[^{]*\{((?:[^{}]*\{[^{}]*\})*)\s*\}/g)].map((m) => m[1]).join('\n');
-  const day = css.replace(/@media[^{]*\{(?:[^{}]*\{[^{}]*\})*\s*\}/g, '');
+  const night = ':where([data-nuit], [data-nuit] *)';
   for (const selector of ['[data-theme]', `[data-theme='${theme}']`])
-    for (const sheet of dark ? [day, night] : [day])
-      for (const [, name, body] of sheet.matchAll(/([^{}]+)\{([^{}]*)\}/g))
-        if (name!.trim() === selector) for (const [, key, value] of body!.matchAll(/--([\w-]+):\s*(#[0-9A-F]{6})\b/gi)) result[key!] ??= '', (result[key!] = value!);
+    for (const wanted of dark ? [selector, night + selector] : [selector])
+      for (const [, name, body] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g))
+        if (name!.trim() === wanted) for (const [, key, value] of body!.matchAll(/--([\w-]+):\s*(#[0-9A-F]{6})\b/gi)) result[key!] = value!;
   return result;
 }
 
+test('chaque thème a sa version sombre', () => {
+  expect(colors('noel', true).bg).not.toBe(colors('noel', false).bg);
+  expect(css.match(/:where\(\[data-nuit\]/g)).toHaveLength(10);
+});
 for (const theme of ['librairie', 'bois', 'page', 'lavande', 'salon', 'format', 'fichier', 'jardin', 'noel'])
   for (const dark of [false, true])
     test(`${theme}, ${dark ? 'sombre' : 'clair'} : contrastes suffisants`, () => {

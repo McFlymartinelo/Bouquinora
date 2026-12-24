@@ -49,6 +49,8 @@ export async function audit(page: Page, label = '') {
     if (over > 0) list.push(`déborde de ${over} px`);
     const root = document.querySelector('dialog[open]') ?? document;
     for (const node of root.querySelectorAll<HTMLElement>('button, a, select, input, textarea')) {
+      // L'aperçu de l'accueil, dans les réglages, est une image : rien ne s'y touche.
+      if (node.closest('[inert]')) continue;
       const target = node.matches('input[type=radio]') ? node.closest('label')! : node;
       const box = target.getBoundingClientRect();
       // Les liens au fil d'une phrase sont exemptés.
@@ -78,7 +80,7 @@ export async function signUp(page: Page) {
   await page.getByLabel('Mot de passe', { exact: true }).fill(PASSWORD);
   await page.getByRole('button', { name: 'Créer mon compte' }).click();
   await expect(page.getByText('Votre compte est créé.')).toBeVisible();
-  await expect(page.getByText(/Vos livres sont dans votre compte/)).toBeVisible();
+  await expect(page.getByText(/à l’abri|Votre compte est prêt/)).toBeVisible();
   return email;
 }
 export async function logIn(page: Page, email: string, password = PASSWORD) {

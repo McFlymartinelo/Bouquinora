@@ -20,7 +20,7 @@ for (const theme of ['librairie', 'bois', 'page', 'lavande', 'salon', 'format', 
       }, [theme, size]);
       const see = async (name: string) => {
         await page.waitForTimeout(250);
-        if (DIR) await page.screenshot({ path: `${DIR}/${theme}-${mode}-${name}.png`, fullPage: ['fiche', 'lectures', 'reglages', 'restaurer', 'manuel', 'creer', 'connexion', 'reglages-compte', 'compte', 'confidentialite'].includes(name) });
+        if (DIR) await page.screenshot({ path: `${DIR}/${theme}-${mode}-${name}.png`, fullPage: ['fiche', 'lectures', 'reglages', 'restaurer', 'manuel', 'creer', 'connexion', 'reglages-compte', 'affichage', 'sauvegardes', 'a-propos', 'mode-emploi', 'compte', 'confidentialite'].includes(name) });
         await audit(page, name);
       };
       await page.goto('./');
@@ -28,7 +28,7 @@ for (const theme of ['librairie', 'bois', 'page', 'lavande', 'salon', 'format', 
       await page.goto('./#/lectures');
       await see('lectures-vide');
       if (COPY && fs.existsSync(COPY)) {
-        await page.goto('./#/reglages');
+        await page.goto('./#/reglages/sauvegardes');
         await page.getByLabel('Choisir un fichier').setInputFiles(COPY);
         await see('restaurer');
         await page.getByRole('button', { name: /^Ajouter \d/ }).click();
@@ -54,6 +54,13 @@ for (const theme of ['librairie', 'bois', 'page', 'lavande', 'salon', 'format', 
       await page.goto('./#/etagere/en-cours');
       await page.goto('./#/reglages');
       await see('reglages');
+      await page.getByRole('button', { name: /^Installer Bouquinora/ }).click();
+      await see('installer');
+      for (const [name, url] of [['affichage', 'affichage'], ['sauvegardes', 'sauvegardes'], ['a-propos', 'a-propos'], ['mode-emploi', 'mode-emploi']]) {
+        await page.goto(`./#/reglages/${url}`);
+        if (name === 'mode-emploi') await page.locator('details').evaluateAll((all) => all.forEach((node) => node.toggleAttribute('open', true)));
+        await see(name!);
+      }
       for (const [name, url] of [['creer', 'compte/creer'], ['connexion', 'compte/connexion'], ['oublie', 'compte/oublie'], ['nouveau', 'compte/nouveau?code=x'], ['confidentialite', 'confidentialite']]) {
         await page.goto(`./#/${url}`);
         await see(name!);
@@ -65,7 +72,7 @@ for (const theme of ['librairie', 'bois', 'page', 'lavande', 'salon', 'format', 
       await see('erreur');
       await signUp(page);
       await see('reglages-compte');
-      await page.getByRole('link', { name: 'Gérer mon compte' }).click();
+      await page.getByRole('link', { name: /^Mon compte/ }).click();
       await see('compte');
       await page.getByRole('button', { name: 'Se déconnecter' }).click();
       await see('deconnexion');

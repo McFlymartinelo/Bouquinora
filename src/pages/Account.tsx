@@ -9,39 +9,43 @@ import { BackBar, Button, ButtonLink, Sheet } from '../ui/parts';
 
 const time = new Intl.DateTimeFormat('fr-FR', { hour: '2-digit', minute: '2-digit' });
 function lastSync(at: number) {
-  if (!at) return 'Vos livres ne sont pas encore dans votre compte.';
   const day = new Date(at).toDateString() === new Date().toDateString() ? 'aujourd’hui' : `le ${formatTime(at)}`;
-  return `Vos livres sont dans votre compte. Dernière vérification : ${day} à ${time.format(at)}.`;
+  return `Copie en ligne vérifiée ${day} à ${time.format(at)}`;
 }
 
-/** Carte des Réglages. */
+/** En haut des Réglages : les livres sont-ils à l'abri ? */
 export function AccountCard() {
   const { account, sync } = useAccount();
+  const { books } = useLibrary();
   if (!account)
     return (
       <section className="card">
-        <h2 className="section-title">Mon compte</h2>
-        <p>Avec un compte gratuit, vos livres sont aussi gardés en ligne. Vous les retrouvez si vous changez de téléphone.</p>
+        <h2 className="section-title">Garder mes livres en ligne</h2>
+        <p>Avec un compte gratuit, vous retrouvez vos livres si vous changez de téléphone.</p>
         <ButtonLink to="/compte/creer">Créer un compte</ButtonLink>
-        <ButtonLink to="/compte/connexion" look="alt">Se connecter</ButtonLink>
+        <ButtonLink to="/compte/connexion" look="text">J’ai déjà un compte</ButtonLink>
       </section>
     );
+  const safe = !books.length ? 'Votre compte est prêt' : books.length > 1 ? `Vos ${plural(books.length, 'livre')} sont à l’abri` : 'Votre livre est à l’abri';
+  const [title, text] = {
+    busy: ['Mise à jour de vos livres…', ''],
+    idle: account.syncedAt ? [safe, lastSync(account.syncedAt)] : ['Vos livres ne sont pas encore dans votre compte', ''],
+    offline: ['Internet ne répond pas', 'Vos changements sont gardés sur ce téléphone et partiront tout seuls.'],
+    expired: ['Vous êtes déconnecté', 'Vos livres sont toujours sur ce téléphone. Reconnectez-vous pour les garder aussi en ligne.'],
+    full: ['Votre compte est plein', 'Les derniers livres sont seulement sur ce téléphone : faites une sauvegarde.'],
+    failed: ['Vos derniers changements ne sont pas partis', 'Ils sont gardés sur ce téléphone. Touchez « Réessayer ».'],
+  }[sync];
+  const look = sync === 'expired' || sync === 'full' || sync === 'failed' ? ' problem' : sync === 'idle' && account.syncedAt ? '' : ' waiting';
   return (
-    <section className="card">
-      <h2 className="section-title">Mon compte</h2>
-      <p className="address">{account.email}</p>
-      <div role="status">
-        {sync === 'busy' && <p className="soft">Mise à jour de vos livres…</p>}
-        {sync === 'idle' && <p className="soft">{lastSync(account.syncedAt)}</p>}
-        {sync === 'offline' && <p className="soft">Internet ne répond pas. Vos changements sont gardés sur ce téléphone et partiront tout seuls.</p>}
-        {sync === 'expired' && <p className="error">Vous êtes déconnecté. Vos livres sont toujours sur ce téléphone. Reconnectez-vous pour les garder aussi en ligne.</p>}
-        {sync === 'full' && <p className="error">Votre compte est plein. Les derniers livres sont seulement sur ce téléphone : faites une sauvegarde ci-dessous.</p>}
-        {sync === 'failed' && <p className="error">Vos derniers changements ne sont pas partis. Ils sont gardés sur ce téléphone. Touchez « Réessayer ».</p>}
+    <>
+      <div role="status" className={`safety${look}`}>
+        <Icon name={look ? 'info' : 'lus'} size={30} />
+        <span><b>{title}</b>{text && <small>{text}</small>}<small className="address">{account.email}</small></span>
       </div>
       {sync === 'expired' && <ButtonLink to="/compte/connexion">Se reconnecter</ButtonLink>}
+      {sync === 'full' && <ButtonLink to="/reglages/sauvegardes" icon="save">Mes sauvegardes</ButtonLink>}
       {(sync === 'failed' || sync === 'offline') && <Button look="alt" onClick={() => void syncNow()}>Réessayer</Button>}
-      <ButtonLink to="/compte" look="alt" icon="settings">Gérer mon compte</ButtonLink>
-    </section>
+    </>
   );
 }
 
@@ -273,7 +277,7 @@ export function PrivacyPage() {
       <p>Rien n’est vendu, partagé ni utilisé pour de la publicité. La personne qui gère le serveur peut techniquement accéder à ces informations.</p>
       <p>Un seul cookie est utilisé, pour rester connecté.</p>
       <h2 className="section-title">Récupérer ou effacer</h2>
-      <p>Dans Réglages, « Sauvegarder mes livres » vous donne tout dans un fichier. « Gérer mon compte », puis « Supprimer mon compte » efface tout du serveur. Les copies de secours du serveur peuvent garder vos informations quelque temps encore.</p>
+      <p>Dans Réglages, « Mes sauvegardes » vous donne tout dans un fichier. « Mon compte », puis « Supprimer mon compte » efface tout du serveur. Les copies de secours du serveur peuvent garder vos informations quelque temps encore.</p>
       <h2 className="section-title">Chercher un livre</h2>
       <p>Le numéro ou le titre cherché est envoyé à la BnF et à Open Library. Les échanges avec le serveur passent par Cloudflare.</p>
       {server?.contact && <><h2 className="section-title">Une question</h2><p>Écrivez à {server.contact}.</p></>}

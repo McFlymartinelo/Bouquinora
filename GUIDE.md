@@ -40,6 +40,8 @@ Pour qu'un livre compte dans un mois, sa fiche doit avoir une date dans **Termin
 2. Touchez un thème : l'aperçu le montre avec vos livres.
 3. Plus bas, choisissez **Toujours clair** ou **Toujours sombre** si vous ne voulez pas suivre le téléphone.
 
+Dans Le salon, Grand format, Le fichier et Le jardin, l'accueil s'anime à l'ouverture, et un livre a sa façon de s'ouvrir et de se terminer. Touchez aussi le décor. Un appui passe l'animation.
+
 Si les décors qui bougent vous gênent, coupez **Décors animés** au même endroit.
 
 ## Garder vos livres en ligne

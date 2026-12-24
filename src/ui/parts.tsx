@@ -48,16 +48,16 @@ function Binding({ title, authors }: Pick<BookInfo, 'title' | 'authors'>) {
     </span>
   );
 }
-/** `src` : image à afficher. Le titre est toujours écrit à côté, l'image est donc décorative. */
-export function CoverImage({ src, ...info }: { src: string | null } & Pick<BookInfo, 'title' | 'authors'>) {
+/** `src` : image à afficher ; `stored` : elle existe, même si elle n'est pas encore chargée. Le titre est toujours écrit à côté, l'image est donc décorative. */
+export function CoverImage({ src, stored, ...info }: { src: string | null; stored?: boolean } & Pick<BookInfo, 'title' | 'authors'>) {
   const [broken, setBroken] = useState<string>();
   return (
-    <span className="cover">
+    <span className="cover" data-image={stored || undefined}>
       {src && broken !== src ? <img src={src} alt="" loading="lazy" onError={() => setBroken(src)} /> : <Binding {...info} />}
     </span>
   );
 }
-export const Cover = ({ book }: { book: Book }) => <CoverImage src={useCover(book)} title={book.title} authors={book.authors} />;
+export const Cover = ({ book }: { book: Book }) => <CoverImage src={useCover(book)} stored={book.coverAt !== null} title={book.title} authors={book.authors} />;
 
 export const Status = ({ shelf }: { shelf: Shelf }) => (
   <span className={`status ${shelf}`}><Icon name={shelf} size={18} />{STATUS_LABEL[shelf]}</span>

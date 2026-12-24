@@ -1,0 +1,37 @@
+/* Scènes des ambiances, jouées par src/ui/scenes.ts au-dessus de l'écran. */
+.fx { position: fixed; inset: 0; z-index: 20; overflow: hidden; pointer-events: none; }
+/* Pendant un changement d'écran, les appuis n'atteignent pas la fiche encore cachée. */
+.fx.shield { pointer-events: auto; }
+.fx > * { position: absolute; }
+.fx-screen { left: 0; min-height: 100vh; }
+.fx-full { inset: 0; }
+.fx-fly { left: 0; top: 0; } :is(.fx-fly, .fx-petal, .fx-leaf) svg { display: block; width: 100%; }
+.fx-dot { aspect-ratio: 1; border-radius: 50%; }
+
+/* Le salon */
+.fx-volume, .fx-volume > * { transform-style: preserve-3d; }
+.fx-volume > * { position: absolute; top: 0; height: 100%; }
+.fx-volume .fx-face { inset: 0; } .fx-volume .cover { width: 100%; height: 100%; box-shadow: none; }
+.fx-spine { background: #0006; } .fx-spine .covers { display: block; overflow: visible; margin: 0; padding: 0; min-height: 0; background: none; box-shadow: none; }
+.fx-pages { background: repeating-linear-gradient(90deg, #EFE3CC 0 2px, #CDBD9C 2px 3px); }
+.fx-steam { width: 26px; height: 26px; border-radius: 50%; background: radial-gradient(#fff, #fff0 70%); }
+.fx-ring { width: 190px; height: 190px; border: 3px solid #F0C76E; border-radius: 50%; }
+.fx-bubble { background: #FBF4E6; color: #2B211A; font: 400 1.0625rem/1 'Young Serif', Georgia, serif; padding: 9px 13px; border-radius: 16px 16px 16px 3px; transform-origin: 0 100%; }
+[data-theme='salon'] .on-top svg { overflow: visible; }
+
+/* Grand format */
+.fx-poster { inset: 0; display: grid; place-content: center; justify-items: center; color: #FFFFFF; font: 900 1rem/.74 'Darker Grotesque', 'Arial Narrow', sans-serif; letter-spacing: -.03em; white-space: nowrap; }
+.fx-read { inset: 0; display: flex; justify-content: center; align-items: center; overflow: hidden; color: #14163A; font: 900 min(320px, 80vw)/.7 'Darker Grotesque', 'Arial Narrow', sans-serif; letter-spacing: -.04em; }
+
+/* Le fichier */
+.fx-card { background: linear-gradient(90deg, transparent 27px, var(--marge) 27px 28.5px, transparent 28.5px), repeating-linear-gradient(transparent 0 57px, var(--regle) 57px 58.5px) 0 6px, var(--bg); border-top: 6px solid var(--onglet); }
+.fx-card > div { padding: 9px 18px 0 40px; line-height: 1.22; } .fx-card :is(b, span) { display: block; } .fx-card span { color: var(--soft); font-size: 1rem; }
+.fx-caret { box-shadow: 2px 0 0 var(--tampon); }
+
+/* Le jardin */
+.fx-leaf { filter: drop-shadow(0 4px 5px #0003); } .fx-petal { width: 16px; }
+.fx-wing { animation: fx-wing .16s ease-in-out infinite alternate; transform-origin: 0 0; } @keyframes fx-wing { to { transform: scaleX(.35); } }
+.fx-firefly { width: 8px; height: 8px; border-radius: 50%; background: #F9F3A0; box-shadow: 0 0 12px 5px #F3EB7A88; }
+
+/* Le tampon et la fleur attendent la fermeture du panneau « Livre terminé ! ». */
+[data-fin] :is(.stamp.big, .big-flower) { visibility: hidden; }

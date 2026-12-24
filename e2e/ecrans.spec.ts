@@ -20,6 +20,7 @@ for (const theme of ['librairie', 'bois', 'page', 'lavande', 'salon', 'format', 
       }, [theme, size]);
       const see = async (name: string) => {
         await page.waitForTimeout(250);
+        await expect(page.locator('.fx')).toHaveCount(0);
         if (DIR) await page.screenshot({ path: `${DIR}/${theme}-${mode}-${name}.png`, fullPage: ['fiche', 'lectures', 'reglages', 'restaurer', 'manuel', 'creer', 'connexion', 'reglages-compte', 'affichage', 'sauvegardes', 'a-propos', 'mode-emploi', 'compte', 'confidentialite'].includes(name) });
         await audit(page, name);
       };

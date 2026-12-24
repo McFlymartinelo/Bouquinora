@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router';
 import { useAccount } from '../lib/account';
 import { type Book, plural, today } from '../lib/book';
@@ -10,6 +10,7 @@ import { Icon } from '../ui/Icon';
 import { useBack } from '../ui/navigation';
 import { ChristmasStage } from '../ui/Noel';
 import { BookRow, ButtonLink, Logo } from '../ui/parts';
+import { touchDecor, welcome } from '../ui/scenes';
 import { Shelves } from '../ui/Shelves';
 
 /** Entrée du bilan, dès le premier livre lu. */
@@ -46,6 +47,8 @@ export function Home() {
     sent.current = url;
   }, [url]);
 
+  useLayoutEffect(welcome, []);
+
   function type(text: string) {
     setQuery(text);
     const from = sent.current;
@@ -74,7 +77,7 @@ export function Home() {
 
   const found = searchBooks(books, query);
   return (
-    <main className="page home">
+    <main className="page home" onClick={({ target, clientX, clientY }) => touchDecor(target as Element, clientX, clientY)}>
       <h1 className="hidden">Mes livres</h1>
       <Logo />
       <div className="search">

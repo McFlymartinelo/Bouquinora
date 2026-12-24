@@ -6,6 +6,7 @@ import { reload } from './lib/store';
 import './themes.css';
 import './styles.css';
 import './ambiances.css';
+import './scenes.css';
 import { startTheme } from './theme';
 
 startTheme();

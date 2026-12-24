@@ -1,3 +1,4 @@
+import { useLayoutEffect } from 'react';
 import { createHashRouter, Link, NavLink, Outlet, RouterProvider, ScrollRestoration, useLocation } from 'react-router';
 import { useAccount } from './lib/account';
 import { useLibrary } from './lib/store';
@@ -13,14 +14,17 @@ import { AboutPage, GuidePage } from './pages/Help';
 import { Settings } from './pages/Settings';
 import { ShelfPage } from './pages/ShelfPage';
 import { Icon, type IconName } from './ui/Icon';
+import { watch } from './ui/motion';
 import { usePanel } from './ui/navigation';
 import { Button, Message, Sheet } from './ui/parts';
+import { hasScenes, playPassage } from './ui/scenes';
 
 function Layout() {
   const { status, saveFailed } = useLibrary();
   const { pathname } = useLocation();
   const { sync } = useAccount();
   const add = usePanel('ajouter');
+  useLayoutEffect(playPassage, [pathname]);
   if (status === 'loading') return <p role="status" className="opening">Ouverture de vos livres…</p>;
   if (status === 'error')
     return (
@@ -90,4 +94,5 @@ const router = createHashRouter([{
     { path: '*', element: <Home /> },
   ],
 }]);
+watch(router, hasScenes);
 export const App = () => <RouterProvider router={router} />;

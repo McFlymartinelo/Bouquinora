@@ -1,4 +1,4 @@
-import { type CSSProperties, useState } from 'react';
+import { type CSSProperties, useLayoutEffect, useRef, useState } from 'react';
 import { useLocation, useParams } from 'react-router';
 import { type Book, formatTime, plural, type Shelf, today } from '../lib/book';
 import { useHue } from '../lib/hue';
@@ -10,6 +10,7 @@ import { BookForm } from '../ui/BookForm';
 import { Icon } from '../ui/Icon';
 import { useBack, usePanel } from '../ui/navigation';
 import { BackBar, Button, ButtonLink, Comment, Message, Rating, Sheet, ShelfSwitch } from '../ui/parts';
+import { celebrate, willCelebrate } from '../ui/scenes';
 
 const Missing = () => (
   <main className="page"><Message icon="shelf" title="Ce livre n’est plus ici" actions={<ButtonLink to="/" replace>Voir mes livres</ButtonLink>}>
@@ -30,6 +31,12 @@ function Details({ book }: { book: Book }) {
   const theme = useTheme();
   const hue = useHue(useCover(book), book.title);
   const [deleting, setDeleting] = useState(false);
+  // La fête commence quand le panneau se referme, avec la note qu'on vient d'y donner.
+  const finishing = useRef(false);
+  useLayoutEffect(() => {
+    if (finishing.current && !finish.open) celebrate();
+    finishing.current = finish.open;
+  }, [finish.open]);
   // Une écriture refusée est signalée en haut de l'écran.
   const save = (patch: Partial<Book>) => void updateBook(book.id, patch).catch(console.error);
 
@@ -41,7 +48,7 @@ function Details({ book }: { book: Book }) {
 
   const shelfSwitch = <ShelfSwitch value={book.shelf} onChange={move} />;
   return (
-    <main className="page fiche" style={{ '--teinte': hue } as CSSProperties}>
+    <main className="page fiche" data-fin={(finish.open && willCelebrate()) || undefined} style={{ '--teinte': hue } as CSSProperties}>
       <BackBar />
       {/* Dans le fichier, les étagères sont les onglets de la fiche. */}
       {theme === 'fichier' && shelfSwitch}

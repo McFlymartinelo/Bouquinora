@@ -8,7 +8,7 @@ import { addBook, updateBook, useLibrary } from '../lib/store';
 import { BookForm, type FormResult } from '../ui/BookForm';
 import { Icon } from '../ui/Icon';
 import { useBack, useLeave } from '../ui/navigation';
-import { BackBar, Button, ButtonLink, Cover, CoverImage, Message, RatingText, ShelfButtons, Status } from '../ui/parts';
+import { BackBar, Button, ButtonLink, Cover, CoverImage, LentText, Message, RatingText, ShelfButtons, Status } from '../ui/parts';
 
 const manualUrl = (values: { isbn?: string | null; titre?: string }) =>
   `/ajouter/manuel?${new URLSearchParams(Object.entries(values).filter((v): v is [string, string] => Boolean(v[1])))}`;
@@ -33,7 +33,7 @@ function AlreadyHere({ duplicate, steps, onAnyway }: { duplicate: Duplicate; ste
       <Cover book={book} />
       <h1 className="title">Vous avez déjà ce livre</h1>
       <p><b>{book.title}</b> est sur votre étagère{exact ? '' : ', peut-être dans une autre édition'}.</p>
-      <span className="tags"><Status shelf={book.shelf} /><RatingText rating={book.rating} /></span>
+      <span className="tags"><Status shelf={book.shelf} /><RatingText rating={book.rating} /><LentText book={book} /></span>
       <div className="stack actions">
         <Button icon="en-cours" onClick={() => leave(steps, `/livre/${book.id}`)}>Voir ma fiche</Button>
         <Button look="alt" icon="scan" onClick={() => leave(steps, '/ajouter/scanner')}>Scanner un autre livre</Button>

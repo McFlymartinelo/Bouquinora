@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate, useSearchParams } from 'react-router';
 import { useAccount } from '../lib/account';
 import { type Book, plural, today } from '../lib/book';
 import { earnedBadges, readBooks } from '../lib/reading';
-import { searchBooks } from '../lib/search';
+import { lentBooks, searchBooks } from '../lib/search';
 import { needsBackup, snoozeReminder, useLibrary } from '../lib/store';
 import { useTheme } from '../theme';
 import { Icon } from '../ui/Icon';
@@ -14,18 +14,24 @@ import { touchDecor, welcome } from '../ui/scenes';
 import { Shelves } from '../ui/Shelves';
 import { Ambient } from '../ui/Signs';
 
-/** Entrée du bilan, dès le premier livre lu. */
-function ReadingLink({ books }: { books: Book[] }) {
+/** Entrées du bilan, dès le premier livre lu, et des prêts, tant qu'il y en a. */
+function HomeLinks({ books }: { books: Book[] }) {
   const read = readBooks(books);
-  if (!read.length) return null;
+  const lent = lentBooks(books);
+  if (!read.length && !lent.length) return null;
   const year = today().slice(0, 4);
   const recent = read.filter((book) => book.finishedOn?.startsWith(year)).length;
   const badges = earnedBadges(books).length;
   return (
     <div className="reading-link">
-      <Link to="/lectures" className="choice"><Icon name="pile" size={30} />
+      {lent.length > 0 && (
+        <Link to="/prets" className="choice"><Icon name="account" size={30} />
+          <span><b>Mes prêts</b><small>{plural(lent.length, 'livre')} {lent.length > 1 ? 'prêtés' : 'prêté'}</small></span>
+          <Icon name="next" size={20} /></Link>
+      )}
+      {read.length > 0 && <Link to="/lectures" className="choice"><Icon name="pile" size={30} />
         <span><b>Mes lectures</b><small>{recent ? `${plural(recent, 'livre')} en ${year}` : `${plural(read.length, 'livre')} en tout`}, {plural(badges, 'badge')}</small></span>
-        <Icon name="next" size={20} /></Link>
+        <Icon name="next" size={20} /></Link>}
     </div>
   );
 }
@@ -107,7 +113,7 @@ export function Home() {
             </div>
           )}
           <Shelves books={books} />
-          <ReadingLink books={books} />
+          <HomeLinks books={books} />
         </>
       )}
     </main>

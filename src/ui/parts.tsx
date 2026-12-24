@@ -62,6 +62,8 @@ export const Cover = ({ book }: { book: Book }) => <CoverImage src={useCover(boo
 export const Status = ({ shelf }: { shelf: Shelf }) => (
   <span className={`status ${shelf}`}><Icon name={shelf} size={18} />{STATUS_LABEL[shelf]}</span>
 );
+export const LentText = ({ book }: { book: Book }) =>
+  book.lent ? <span className="rating-text"><Icon name="account" size={18} /><span>Prêté à {book.lent.to}</span></span> : null;
 export const RatingText = ({ rating }: { rating: number | null }) =>
   rating ? <span className="rating-text"><Star on size={18} />{rating} sur 5</span> : null;
 
@@ -180,12 +182,12 @@ export const ShelfSwitch = ({ value, onChange }: { value: Shelf; onChange: (shel
   </fieldset>;
 };
 
-export const BookRow = ({ book }: { book: Book }) => (
+export const BookRow = ({ book, note }: { book: Book; note?: string }) => (
   <Link className="row" to={`/livre/${book.id}`}>
     <Cover book={book} />
     <span className="row-text">
       <b>{book.title}</b><span className="soft">{book.authors.join(', ')}</span>
-      <span className="tags"><Status shelf={book.shelf} /><RatingText rating={book.rating} /></span>
+      <span className="tags"><Status shelf={book.shelf} /><RatingText rating={book.rating} /><LentText book={book} /></span>{note && <span className="soft">{note}</span>}
     </span>
   </Link>
 );

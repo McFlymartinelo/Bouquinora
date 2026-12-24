@@ -116,3 +116,17 @@ test('rappel : plus de 30 jours, seulement si quelque chose a changé', () => {
   expect(needsBackup({ ...state, books: [] }, 90 * day)).toBe(false);
   expect(needsBackup({ ...state, reminderOff: 1 }, 90 * day)).toBe(false);
 });
+
+test('un prêt est sauvegardé, et une fiche d’avant les prêts n’est pas vue comme différente', async () => {
+  const lent = { to: 'Françoise', since: '2026-12-24' };
+  await db.put('books', { ...complete, coverAt: null, lent });
+  const backup = await read(db);
+  expect(backup.books[0]).toMatchObject({ lent });
+  expect(await planImport(db, backup)).toMatchObject({ same: 1, different: [] });
+  await db.put('books', { ...complete, coverAt: null, lent: null });
+  const returned = await read(db);
+  await db.put('books', { ...complete, coverAt: null });
+  expect(await planImport(db, returned)).toMatchObject({ same: 1, different: [] });
+  const raw = (value: unknown) => readBackup(JSON.stringify({ app: 'bouquinora', format: 1, books: [{ id: 'a', title: 'A', lent: value }] })).books[0]!.lent;
+  for (const wrong of ['Paul', { to: ' ', since: '2026-12-24' }, { to: 'Paul', since: 'hier' }]) expect(raw(wrong)).toBeNull();
+});

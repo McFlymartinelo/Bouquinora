@@ -14,7 +14,7 @@ export function searchBooks(books: Book[], query: string): Book[] {
     .map((book) => {
       if (isbn && book.isbn === isbn) return { book, score: 0 };
       const title = fold(book.title);
-      const all = `${title} ${fold(book.authors.join(' '))} ${fold(book.genres.join(' '))} ${book.isbn ?? ''}`;
+      const all = `${title} ${fold(book.authors.join(' '))} ${fold(book.genres.join(' '))} ${book.isbn ?? ''} ${fold(book.lent?.to ?? '')}`;
       // La version sans espaces retrouve « lété » ou « letranger ».
       const tight = all.replaceAll(' ', '');
       if (!words.every((word) => all.includes(word) || (word.length > 2 && tight.includes(word)))) return null;
@@ -62,6 +62,10 @@ function titleParts(title: string): [string, string] {
   const [main = '', ...rest] = title.split(/\s*:\s+/);
   return [fold(main), fold(rest.join(' '))];
 }
+
+/** Livres prêtés, du plus ancien prêt au plus récent. */
+export const lentBooks = (books: Book[]) =>
+  books.filter((book) => book.lent).sort((a, b) => a.lent!.since.localeCompare(b.lent!.since) || byTitle(a, b));
 
 export type Duplicate = { book: Book; exact: boolean };
 

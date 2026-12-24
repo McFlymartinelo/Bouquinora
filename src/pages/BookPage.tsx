@@ -8,6 +8,7 @@ import { NewBadges } from '../ui/Badges';
 import { BookHero } from '../ui/BookHero';
 import { BookForm } from '../ui/BookForm';
 import { Icon } from '../ui/Icon';
+import { LoanSection } from '../ui/Loan';
 import { useBack, usePanel } from '../ui/navigation';
 import { BackBar, Button, ButtonLink, Comment, Message, Rating, Sheet, ShelfSwitch } from '../ui/parts';
 import { celebrate, willCelebrate } from '../ui/scenes';
@@ -70,6 +71,7 @@ function Details({ book }: { book: Book }) {
           </label>
         ))}
       </fieldset>
+      <LoanSection book={book} />
       {book.shelf === 'lus' && (
         <div>
           <label className="label" htmlFor="finished">Terminé le <i>(facultatif)</i></label>

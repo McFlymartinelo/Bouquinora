@@ -175,3 +175,35 @@ test('une note effacée d’un côté reste effacée', () => {
   const base = make('A', '', { rating: 4, updatedAt: 1 });
   expect(mergeFields(base, { ...base, rating: null, updatedAt: 2 }, { ...base, title: 'B', updatedAt: 3 })).toMatchObject({ rating: null, title: 'B' });
 });
+
+test('un prêt passe d’un téléphone à l’autre, puis le livre est rendu', async () => {
+  const [one, two] = [await phone(true), await phone()];
+  await one.db.put('books', { ...a, coverAt: null });
+  await one.sync();
+  await two.sync();
+  const lent = { to: 'Françoise', since: '2026-12-24' };
+  await edit(one.db, 'a', { lent });
+  await one.sync();
+  await two.sync();
+  expect(await two.db.get('books', 'a')).toMatchObject({ lent });
+  await edit(two.db, 'a', { lent: null });
+  await two.sync();
+  await one.sync();
+  expect(await one.db.get('books', 'a')).toMatchObject({ lent: null });
+  for (const { db } of [one, two]) expect(await hasUnsent(db)).toBe(false);
+});
+
+test('une application pas encore à jour n’efface pas un prêt', async () => {
+  const one = await phone(true);
+  const lent = { to: 'Françoise', since: '2026-12-24' };
+  await one.db.put('books', { ...a, coverAt: null, lent });
+  await one.sync();
+  // L'ancienne version renvoie la fiche sans le champ qu'elle ne connaît pas.
+  const { rev, data } = app.db.prepare('SELECT rev, data FROM books').get() as { rev: number; data: string };
+  const { lent: _, ...old } = JSON.parse(data) as Book;
+  await one.send('api/books', post({ changes: [{ id: 'a', rev, book: { ...old, rating: 2 } }] }));
+  await one.sync();
+  expect(await one.db.get('books', 'a')).toMatchObject({ rating: 2, lent });
+  expect(JSON.parse((app.db.prepare('SELECT data FROM books').get() as { data: string }).data)).toMatchObject({ rating: 2, lent });
+  expect(await hasUnsent(one.db)).toBe(false);
+});

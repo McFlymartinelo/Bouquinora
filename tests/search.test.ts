@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { findDuplicate, sameWork, searchBooks, sortBooks } from '../src/lib/search';
+import { findDuplicate, lentBooks, sameWork, searchBooks, sortBooks } from '../src/lib/search';
 import { make } from './livres';
 
 const books = [
@@ -51,4 +51,13 @@ test('trie par date, titre, auteur et note', () => {
   expect(order('titre')).toEqual(['L’Arbre', 'Élan', 'Le Zèbre']);
   expect(order('auteur')).toEqual(['Élan', 'Le Zèbre', 'L’Arbre']);
   expect(order('note')).toEqual(['L’Arbre', 'Le Zèbre', 'Élan']);
+});
+
+test('prêts : retrouvés par le nom, du plus ancien au plus récent', () => {
+  const list = [
+    make('Nana', 'Émile Zola', { lent: { to: 'Françoise', since: '2026-12-02' } }), make('Germinal', 'Émile Zola', { lent: { to: 'Paul', since: '2026-03-01' } }),
+    make('La Curée', 'Émile Zola', { lent: null }), make('Le Rêve', 'Émile Zola'),
+  ];
+  expect(lentBooks(list).map((book) => book.title)).toEqual(['Germinal', 'Nana']);
+  expect(searchBooks(list, 'francoise').map((book) => book.title)).toEqual(['Nana']);
 });

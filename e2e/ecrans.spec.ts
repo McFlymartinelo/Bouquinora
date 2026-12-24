@@ -21,7 +21,7 @@ for (const theme of ['librairie', 'bois', 'page', 'lavande', 'salon', 'format', 
       const see = async (name: string) => {
         await page.waitForTimeout(250);
         await expect(page.locator('.fx')).toHaveCount(0);
-        if (DIR) await page.screenshot({ path: `${DIR}/${theme}-${mode}-${name}.png`, fullPage: ['fiche', 'lectures', 'reglages', 'restaurer', 'manuel', 'creer', 'connexion', 'reglages-compte', 'affichage', 'sauvegardes', 'a-propos', 'mode-emploi', 'compte', 'confidentialite'].includes(name) });
+        if (DIR) await page.screenshot({ path: `${DIR}/${theme}-${mode}-${name}.png`, fullPage: ['fiche', 'accueil', 'lectures', 'reglages', 'restaurer', 'manuel', 'creer', 'connexion', 'reglages-compte', 'affichage', 'sauvegardes', 'a-propos', 'mode-emploi', 'compte', 'confidentialite'].includes(name) });
         await audit(page, name);
       };
       await page.goto('./');
@@ -39,6 +39,11 @@ for (const theme of ['librairie', 'bois', 'page', 'lavande', 'salon', 'format', 
       await see('termine');
       await page.getByRole('dialog').locator('.stars label').nth(3).click();
       await page.getByRole('button', { name: 'C’est fait' }).click();
+      await page.getByRole('button', { name: 'Je l’ai prêté' }).click();
+      await page.getByLabel('Nom de la personne').fill('Marie-Bénédicte de La Rochefoucauld');
+      await see('preter');
+      await page.getByRole('button', { name: 'Enregistrer' }).click();
+      await expect(page.getByRole('dialog')).toHaveCount(0);
       await see('fiche');
       await page.getByRole('button', { name: 'Supprimer ce livre' }).click();
       await see('supprimer');
@@ -50,6 +55,8 @@ for (const theme of ['librairie', 'bois', 'page', 'lavande', 'salon', 'format', 
       await see('recherche');
       await page.goto('./#/lectures');
       await see('lectures');
+      await page.goto('./#/prets');
+      await see('prets');
       await page.goto('./#/etagere/lus');
       await see('etagere');
       await page.goto('./#/etagere/en-cours');

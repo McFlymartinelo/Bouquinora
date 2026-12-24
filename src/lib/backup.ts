@@ -1,6 +1,7 @@
-import { type Book, SHELVES, type Shelf } from './book';
+import { type Book, type Loan, SHELVES, type Shelf } from './book';
 import type { Library } from './db';
 import { parseIsbn } from './isbn';
+import { same as sameValue } from './merge';
 
 /** Version du fichier. Si elle augmente, `readBackup` doit continuer à lire les anciennes. */
 const FORMAT = 1;
@@ -63,14 +64,19 @@ export function cleanBook(raw: unknown): SavedBook | null {
   const cover = /^data:image\/(?:jpeg|png|webp|gif);base64,[A-Za-z0-9+/]+=*$/.test(text(b.cover)) ? text(b.cover) : null;
   const addedAt = time(b.addedAt) ?? Date.now();
   const updatedAt = time(b.updatedAt) ?? addedAt;
-  const day = text(b.finishedOn);
+  const day = (value: unknown) => (/^\d{4}-\d{2}-\d{2}$/.test(text(value)) && !Number.isNaN(Date.parse(text(value))) ? text(value) : null);
+  const loan = (value: unknown): Loan | null => {
+    const { to, since } = (value ?? {}) as Partial<Record<keyof Loan, unknown>>;
+    const [name, start] = [text(to).trim(), day(since)];
+    return name && start ? { to: name, since: start } : null;
+  };
   return {
     id: text(b.id), isbn: parseIsbn(text(b.isbn)), title: text(b.title), authors: list(b.authors), summary: text(b.summary),
     pages: whole(b.pages, 100_000), genres: list(b.genres),
     shelf: SHELVES.includes(b.shelf as Shelf) ? (b.shelf as Shelf) : 'a-lire',
     format: b.format === 'liseuse' ? 'liseuse' : 'papier',
-    finishedOn: /^\d{4}-\d{2}-\d{2}$/.test(day) && !Number.isNaN(Date.parse(day)) ? day : null,
-    rating: whole(b.rating, 5), comment: text(b.comment),
+    finishedOn: day(b.finishedOn),
+    rating: whole(b.rating, 5), comment: text(b.comment), ...(b.lent !== undefined && { lent: loan(b.lent) }),
     coverAt: cover ? (time(b.coverAt) ?? updatedAt) : null, fromCatalogue: b.fromCatalogue === true, addedAt, updatedAt, cover,
   };
 }
@@ -82,7 +88,7 @@ export interface ImportPlan {
   same: number;
 }
 
-const COMPARED = ['isbn', 'title', 'authors', 'summary', 'pages', 'genres', 'shelf', 'format', 'finishedOn', 'rating', 'comment'] as const;
+const COMPARED = ['isbn', 'title', 'authors', 'summary', 'pages', 'genres', 'shelf', 'format', 'finishedOn', 'rating', 'comment', 'lent'] as const;
 
 /** Compare sans rien écrire. Les livres absents du fichier ne sont jamais concernés. */
 export async function planImport(db: Library, backup: Backup): Promise<ImportPlan> {
@@ -110,7 +116,7 @@ export async function planImport(db: Library, backup: Backup): Promise<ImportPla
     }
     matched.add(mine.id);
     const blob = covers.get(mine.id);
-    const same = COMPARED.every((key) => JSON.stringify(mine[key]) === JSON.stringify(saved[key]))
+    const same = COMPARED.every((key) => sameValue(mine[key], saved[key]))
       && (blob ? await toDataUrl(blob) : null) === saved.cover;
     if (same) plan.same++;
     else plan.different.push({ localId: mine.id, saved });

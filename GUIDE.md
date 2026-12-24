@@ -23,6 +23,14 @@ Le livre n'a pas de code-barres ? Touchez **Chercher un livre** et écrivez son 
 
 Écrivez un bout du titre ou de l'auteur en haut de **Mes livres**. Les accents et les majuscules ne comptent pas.
 
+## Prêter un livre
+
+1. Ouvrez la fiche du livre et touchez **Je l'ai prêté**.
+2. Écrivez le nom de la personne, puis touchez **Enregistrer**.
+3. Quand le livre revient, touchez **On me l'a rendu** sur sa fiche.
+
+Tant qu'un livre est prêté, **Mes prêts** apparaît en bas de **Mes livres**. Vous pouvez aussi chercher le nom de la personne en haut de l'écran.
+
 ## Mes lectures et mes badges
 
 En bas de **Mes livres**, touchez **Mes lectures** : vous y voyez vos livres lus, mois par mois ou année par année.

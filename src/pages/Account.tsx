@@ -273,7 +273,7 @@ export function PrivacyPage() {
       <h2 className="section-title">Sans compte</h2>
       <p>Vos livres, notes, commentaires et photos restent sur ce téléphone. Personne d’autre ne les reçoit.</p>
       <h2 className="section-title">Avec un compte</h2>
-      <p>Le serveur de Bouquinora garde votre adresse e-mail, vos livres, vos notes, vos commentaires et vos photos, pour vous les rendre sur un autre appareil. Votre mot de passe n’y est pas lisible.</p>
+      <p>Le serveur de Bouquinora garde votre adresse e-mail, vos livres, vos notes, vos commentaires, vos prêts et vos photos, pour vous les rendre sur un autre appareil. Votre mot de passe n’y est pas lisible.</p>
       <p>Rien n’est vendu, partagé ni utilisé pour de la publicité. La personne qui gère le serveur peut techniquement accéder à ces informations.</p>
       <p>Un seul cookie est utilisé, pour rester connecté.</p>
       <h2 className="section-title">Récupérer ou effacer</h2>

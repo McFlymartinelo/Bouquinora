@@ -13,6 +13,9 @@ export interface BookInfo {
   genres: string[];
 }
 
+/** `to` : la personne qui a le livre ; `since` : AAAA-MM-JJ. */
+export interface Loan { to: string; since: string }
+
 export interface Book extends BookInfo {
   id: string;
   shelf: Shelf;
@@ -22,6 +25,8 @@ export interface Book extends BookInfo {
   /** De 1 à 5. */
   rating: number | null;
   comment: string;
+  /** null : rendu. Absent : jamais prêté, ou fiche écrite par une version qui ne connaît pas les prêts. */
+  lent?: Loan | null;
   /** Date de la couverture enregistrée, ou null sans couverture. L'image est rangée à part. */
   coverAt: number | null;
   /** Fiche venue des catalogues : leur nom et la date sont affichés, comme le demande leur licence. */

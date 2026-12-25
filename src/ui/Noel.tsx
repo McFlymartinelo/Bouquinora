@@ -3,6 +3,7 @@ import type { Shelf } from '../lib/book';
 import { today } from '../lib/book';
 import { pick } from '../lib/hue';
 import { christmasLine } from '../lib/noel';
+import { playSound } from './sounds';
 
 /* Dessins de l'ambiance de Noël, cachés aux lecteurs d'écran comme ceux de Decor.tsx.
    La neige, le feu et les guirlandes ne s'arrêtent pas ; toucher le village ajoute une bourrasque. */
@@ -60,7 +61,10 @@ export function Village() {
           </g>
           <path d="M0 140Q40 122 96 132T206 128 316 132 412 126V150H0z" fill="var(--neige)" />
         </svg>
-        <button type="button" className="shake" aria-label="Faire neiger" onClick={() => setShake(shake + 1)}>
+        <button type="button" className="shake" aria-label="Faire neiger" onClick={() => {
+          setShake(shake + 1);
+          void playSound('grelots');
+        }}>
           <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="var(--card)" stroke="var(--act)" strokeWidth="2" />
             {[0, 60, 120].map((turn) => <path key={turn} d="M24 11v26M19.5 13.500l4.5 4 4.5-4M19.5 34.500l4.5-4 4.5 4" transform={`rotate(${turn} 24 24)`} stroke="var(--act)" strokeWidth="2.2" fill="none" strokeLinecap="round" />)}</svg>
         </button>

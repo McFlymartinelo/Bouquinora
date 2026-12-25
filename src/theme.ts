@@ -22,10 +22,10 @@ export const isScene = (theme: Theme): theme is Scene => SCENES.some(({ id }) =>
 /** Clair ou sombre : comme le téléphone, ou toujours pareil. */
 export type Mode = 'auto' | 'clair' | 'sombre';
 
-const KEYS = { theme: 'bouquinora-theme', mode: 'bouquinora-mode', decors: 'bouquinora-decors' } as const;
+const KEYS = { theme: 'bouquinora-theme', mode: 'bouquinora-mode', decors: 'bouquinora-decors', sons: 'bouquinora-sons' } as const;
 const root = document.documentElement;
 const listeners = new Set<() => void>();
-const current = (): Theme => [...THEMES, ...SCENES].find((t) => t.id === root.dataset.theme)?.id ?? 'librairie';
+export const currentTheme = (): Theme => [...THEMES, ...SCENES].find((t) => t.id === root.dataset.theme)?.id ?? 'librairie';
 
 function read(key: keyof typeof KEYS) {
   try {
@@ -43,6 +43,9 @@ function keep(key: keyof typeof KEYS, value: string) {
 }
 const stored = read('mode');
 let mode: Mode = stored === 'clair' || stored === 'sombre' ? stored : 'auto';
+/** Coupés tant qu'on ne les demande pas. */
+let sound = read('sons') === 'actives';
+export const isSoundOn = () => sound;
 
 /** Accorde la barre du téléphone au fond de l'écran. */
 function paintBar() {
@@ -71,19 +74,25 @@ export function setCalm(calm: boolean) {
   keep('decors', calm ? 'calmes' : 'animes');
   paint();
 }
+export function setSound(on: boolean) {
+  sound = on;
+  keep('sons', on ? 'actives' : 'coupes');
+  listeners.forEach((notify) => notify());
+}
 
 const subscribe = (notify: () => void) => {
   listeners.add(notify);
   return () => listeners.delete(notify);
 };
-export const useTheme = () => useSyncExternalStore(subscribe, current);
+export const useTheme = () => useSyncExternalStore(subscribe, currentTheme);
 export const useMode = () => useSyncExternalStore(subscribe, () => mode);
 /** Vrai quand l'écran est en sombre, quelle qu'en soit la raison. */
 export const useNight = () => useSyncExternalStore(subscribe, () => root.hasAttribute('data-nuit'));
 export const useCalm = () => useSyncExternalStore(subscribe, () => root.hasAttribute('data-calme'));
+export const useSound = () => useSyncExternalStore(subscribe, isSoundOn);
 
 export function startTheme() {
-  root.dataset.theme = current();
+  root.dataset.theme = currentTheme();
   paint();
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paint);
 }

@@ -2,12 +2,13 @@ import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router';
 import { newBook } from '../lib/book';
 import { useLibrary } from '../lib/store';
-import { isScene, type Mode, SCENES, setCalm, setMode, setTheme, type Theme, THEMES, useCalm, useMode, useTheme } from '../theme';
+import { isScene, type Mode, SCENES, setCalm, setMode, setSound, setTheme, type Theme, THEMES, useCalm, useMode, useSound, useTheme } from '../theme';
 import { ScenePreview } from '../ui/Decor';
 import { Icon, type IconName } from '../ui/Icon';
 import { BackBar, ButtonLink } from '../ui/parts';
 import { Toggle } from '../ui/settings';
 import { Shelves } from '../ui/Shelves';
+import { hush, playSound } from '../ui/sounds';
 
 /** Livres d'exemple, tant que la bibliothèque est vide. */
 const SAMPLES = ([['Le Petit Prince', 'en-cours'], ['Germinal', 'a-lire'], ['La Peste', 'a-lire'], ['Nana', 'lus'], ['Candide', 'lus']] as const)
@@ -85,6 +86,7 @@ function ModePicker() {
 
 export function DisplayPage() {
   const calm = useCalm();
+  const sound = useSound();
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   return (
     <main className="page">
@@ -94,6 +96,12 @@ export function DisplayPage() {
       <ModePicker />
       <ul className="settings">
         <Toggle icon="motion" title="Décors animés" hint={still ? 'Déjà arrêtés par un réglage du téléphone' : 'Toujours en mouvement : fleurs, neige, livres qui volent'} on={!calm} onChange={(on) => setCalm(!on)} />
+        <Toggle icon="sound" title="Sons" hint="Dans le thème Noël : grelots, pas dans la neige, papier cadeau, feu" on={sound} onChange={(on) => {
+          setSound(on);
+          // Un exemple tout de suite, pour régler le volume.
+          if (on) void playSound('grelots');
+          else hush();
+        }} />
       </ul>
     </main>
   );

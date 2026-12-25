@@ -157,12 +157,22 @@ export async function playSound(sound: Sound, withVoice = false) {
   }
 }
 
+/** Un bruit à chaque appui lasse vite : la plupart du temps, il ne se passe rien. */
+const CHANCES: Record<Sound, number> = { grelots: 1 / 2, pas: 1 / 6, papier: 1 / 3, feu: 1 / 3 };
+const lucky = (chance: number) => Math.random() < chance;
+
 let passed = false;
-/** Le traîneau passe. Le père Noël rit la première fois, puis une fois sur trois environ. */
+/** Le traîneau passe. On l'entend, avec le père Noël, la première fois ; ensuite, c'est selon la chance. */
 export function playSleigh() {
   if (!isSoundOn()) return;
-  void playSound('grelots', !passed || Math.random() < 1 / 3);
+  if (!passed || lucky(CHANCES.grelots)) void playSound('grelots', !passed || lucky(1 / 2));
   passed = true;
+}
+/** Un écran s'ouvre : le bruit de l'écran quitté s'éteint, et le sien se joue parfois. */
+export function playArrival(path: string, books: Pick<Book, 'id' | 'shelf'>[]) {
+  const sound = arrivalSound(path, books);
+  if (lucky(CHANCES[sound])) void playSound(sound);
+  else hush();
 }
 
 /** Le son d'un écran qui s'ouvre : le paquet, le feu, ou des pas dans la neige. */

@@ -19,7 +19,7 @@ import { watch } from './ui/motion';
 import { usePanel } from './ui/navigation';
 import { Button, Message, Sheet } from './ui/parts';
 import { hasScenes, playPassage } from './ui/scenes';
-import { arrivalSound, playSound } from './ui/sounds';
+import { playArrival } from './ui/sounds';
 
 function Layout() {
   const { books, status, saveFailed } = useLibrary();
@@ -27,12 +27,12 @@ function Layout() {
   const { sync } = useAccount();
   const add = usePanel('ajouter');
   useLayoutEffect(playPassage, [pathname]);
-  // Un son par changement d'écran, jamais à l'ouverture de l'application.
+  // Parfois un son au changement d'écran, jamais à l'ouverture de l'application.
   const from = useRef(pathname);
   useEffect(() => {
     if (from.current === pathname) return;
     from.current = pathname;
-    void playSound(arrivalSound(pathname, books));
+    playArrival(pathname, books);
   }, [pathname]);
   if (status === 'loading') return <p role="status" className="opening">Ouverture de vos livres…</p>;
   if (status === 'error')

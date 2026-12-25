@@ -11,11 +11,14 @@ const heard = (page: Page) => page.evaluate(() => {
   return count;
 });
 
-test('les sons de Noël : coupés au départ, puis un par écran', async ({ page }) => {
+test('les sons de Noël : coupés au départ, puis de temps en temps', async ({ page }) => {
   page.on('pageerror', (error) => {
     throw error;
   });
   await page.addInitScript(() => {
+    // Le hasard est toujours favorable, sauf quand l'essai demande le contraire.
+    const { random } = Math;
+    Math.random = () => random() * 0.1 + ((window as unknown as { malchance?: boolean }).malchance ? 0.9 : 0);
     const spied = window as unknown as Spied;
     spied.sons = spied.voix = 0;
     const { start } = AudioScheduledSourceNode.prototype;
@@ -59,6 +62,13 @@ test('les sons de Noël : coupés au départ, puis un par écran', async ({ page
   await expect.poll(() => page.evaluate(() => (window as unknown as Spied).voix)).toBe(1);
   await page.locator('#root').getByRole('link', { name: /Germinal/ }).click();
   await expect.poll(() => heard(page)).toBeGreaterThan(0);
+
+  // Sans chance, aucun bruit : ni en changeant d'écran, ni au deuxième passage du traîneau.
+  await page.evaluate(() => Object.assign(window, { malchance: true }));
+  await page.goBack();
+  await snow.click();
+  await page.waitForTimeout(300);
+  expect(await heard(page)).toBe(0);
 
   // Les autres thèmes restent silencieux.
   await page.evaluate(() => localStorage.setItem('bouquinora-theme', 'bois'));

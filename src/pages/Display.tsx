@@ -96,7 +96,7 @@ export function DisplayPage() {
       <ModePicker />
       <ul className="settings">
         <Toggle icon="motion" title="Décors animés" hint={still ? 'Déjà arrêtés par un réglage du téléphone' : 'Toujours en mouvement : fleurs, neige, livres qui volent'} on={!calm} onChange={(on) => setCalm(!on)} />
-        <Toggle icon="sound" title="Sons" hint="Dans le thème Noël : grelots, pas dans la neige, papier cadeau, feu" on={sound} onChange={(on) => {
+        <Toggle icon="sound" title="Sons" hint="Dans le thème Noël : grelots, pas dans la neige, papier cadeau, feu, père Noël" on={sound} onChange={(on) => {
           setSound(on);
           // Un exemple tout de suite, pour régler le volume.
           if (on) void playSound('grelots');

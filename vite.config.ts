@@ -24,7 +24,7 @@ export default defineConfig({
       },
       workbox: {
         navigateFallbackDenylist: [/\/api\//],
-        globPatterns: ['**/*.{html,js,css,svg,ttf,woff2,wasm}', 'icones/*.png'],
+        globPatterns: ['**/*.{html,js,css,svg,ttf,woff2,wasm,mp3}', 'icones/*.png'],
         maximumFileSizeToCacheInBytes: 3_000_000,
       },
     }),

@@ -2,7 +2,7 @@ import { expect, type Page, test } from '@playwright/test';
 import { addByHand, audit, catalogues } from './outils';
 
 test.use({ serviceWorkers: 'block' });
-type Spied = { sons: number };
+type Spied = { sons: number; voix: number };
 /** Nombre de bruits lancés depuis le dernier appel. */
 const heard = (page: Page) => page.evaluate(() => {
   const spied = window as unknown as Spied;
@@ -17,12 +17,14 @@ test('les sons de Noël : coupés au départ, puis un par écran', async ({ page
   });
   await page.addInitScript(() => {
     const spied = window as unknown as Spied;
-    spied.sons = 0;
+    spied.sons = spied.voix = 0;
     const { start } = AudioScheduledSourceNode.prototype;
     for (const node of [AudioBufferSourceNode, OscillatorNode]) {
       const own = Object.hasOwn(node.prototype, 'start') ? node.prototype.start : start;
       node.prototype.start = function (this: AudioScheduledSourceNode, ...args: []) {
         spied.sons++;
+        // Les bruits fabriqués tournent en boucle, la voix non.
+        if (this instanceof AudioBufferSourceNode && !this.loop) spied.voix++;
         return own.apply(this as never, args);
       };
     }
@@ -53,6 +55,8 @@ test('les sons de Noël : coupés au départ, puis un par écran', async ({ page
   await expect.poll(() => heard(page)).toBeGreaterThan(0);
   await snow.click();
   await expect.poll(() => heard(page)).toBeGreaterThan(0);
+  // Le père Noël rit dès le premier passage du traîneau.
+  await expect.poll(() => page.evaluate(() => (window as unknown as Spied).voix)).toBe(1);
   await page.locator('#root').getByRole('link', { name: /Germinal/ }).click();
   await expect.poll(() => heard(page)).toBeGreaterThan(0);
 

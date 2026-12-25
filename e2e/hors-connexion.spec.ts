@@ -26,7 +26,7 @@ test('installable, et entièrement utilisable sans réseau', async ({ page, cont
   await page.goto('./#/ajouter/isbn/9782072895098');
   await expect(page.getByRole('heading', { name: 'Internet ne répond pas' })).toBeVisible();
   await addByHand(page, 'Ajouté sans réseau', '', 'À lire');
-  // Le lecteur de code-barres de secours est lui aussi gardé sur le téléphone.
-  const wasm = await page.evaluate(async () => (await Promise.all((await caches.keys()).map(async (key) => (await (await caches.open(key)).keys()).map((r) => r.url)))).flat().filter((url) => url.includes('.wasm')));
-  expect(wasm).toHaveLength(1);
+  // Le lecteur de code-barres de secours et la voix du père Noël sont eux aussi gardés sur le téléphone.
+  const kept = await page.evaluate(async () => (await Promise.all((await caches.keys()).map(async (key) => (await (await caches.open(key)).keys()).map((r) => r.url)))).flat());
+  for (const type of ['.wasm', '.mp3']) expect(kept.filter((url) => url.includes(type))).toHaveLength(1);
 });

@@ -54,7 +54,7 @@ Dans tous les thèmes, l'accueil s'anime à l'ouverture, et un livre a sa façon
 
 Si les décors qui bougent vous gênent, coupez **Décors animés** au même endroit.
 
-Le thème Noël a aussi ses sons : grelots, pas dans la neige, papier cadeau et feu de cheminée. Ils sont coupés au départ ; activez **Sons** au même endroit pour les entendre.
+Le thème Noël a aussi ses sons : grelots, pas dans la neige, papier cadeau, feu de cheminée, et parfois le père Noël quand vous faites neiger. Ils sont coupés au départ ; activez **Sons** au même endroit pour les entendre.
 
 ## Garder vos livres en ligne
 

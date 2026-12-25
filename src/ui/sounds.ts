@@ -1,7 +1,8 @@
+import voiceUrl from '../assets/sons/pere-noel.mp3';
 import type { Book } from '../lib/book';
 import { currentTheme, isSoundOn } from '../theme';
 
-/* Sons du thème de Noël, fabriqués par le navigateur : aucun fichier à télécharger, tout marche hors connexion.
+/* Sons du thème de Noël, fabriqués par le navigateur. Seule la voix du père Noël est un enregistrement, gardé hors connexion.
    Un seul son à la fois, et rien tant que « Sons » n'est pas activé dans les réglages. */
 export type Sound = 'grelots' | 'pas' | 'papier' | 'feu';
 type Out = { ctx: BaseAudioContext; to: AudioNode; at: number };
@@ -93,6 +94,25 @@ let ctx: AudioContext | null = null;
 let playing: GainNode | null = null;
 let rest = 0;
 
+let voice: Promise<AudioBuffer> | null = null;
+/** « Ho ho ho ! », par-dessus les grelots. Sans la voix, le traîneau passe quand même. */
+async function laugh(own: AudioContext, to: GainNode, at: number) {
+  voice ??= fetch(voiceUrl).then((answer) => answer.arrayBuffer()).then((data) => own.decodeAudioData(data));
+  try {
+    const buffer = await voice;
+    if (playing !== to) return;
+    const source = own.createBufferSource();
+    const gain = own.createGain();
+    source.buffer = buffer;
+    gain.gain.value = 0.6;
+    source.connect(gain).connect(to);
+    source.start(Math.max(at, own.currentTime));
+  } catch (error) {
+    voice = null;
+    console.error(error);
+  }
+}
+
 /** Éteint le son en cours, en douceur. */
 export function hush() {
   clearTimeout(rest);
@@ -104,7 +124,7 @@ export function hush() {
   rest = window.setTimeout(() => void ctx?.suspend(), 500);
 }
 
-export async function playSound(sound: Sound) {
+export async function playSound(sound: Sound, withVoice = false) {
   hush();
   // Avant le premier appui, le navigateur refuserait le son, ou le jouerait en retard.
   if (!isSoundOn() || currentTheme() !== 'noel' || document.hidden || navigator.userActivation?.hasBeenActive === false) return;
@@ -127,12 +147,22 @@ export async function playSound(sound: Sound) {
     if (playing !== gain) return;
     if (performance.now() - asked > 800) return hush();
     const { length, make } = SOUNDS[sound];
-    make({ ctx, to: gain, at: ctx.currentTime + 0.03 });
+    const at = ctx.currentTime + 0.03;
+    make({ ctx, to: gain, at });
+    if (withVoice) void laugh(ctx, gain, at + 0.9);
     rest = window.setTimeout(hush, length * 1000 + 200);
   } catch (error) {
     // Un son en panne ne doit jamais gêner l'application.
     console.error(error);
   }
+}
+
+let passed = false;
+/** Le traîneau passe. Le père Noël rit la première fois, puis une fois sur trois environ. */
+export function playSleigh() {
+  if (!isSoundOn()) return;
+  void playSound('grelots', !passed || Math.random() < 1 / 3);
+  passed = true;
 }
 
 /** Le son d'un écran qui s'ouvre : le paquet, le feu, ou des pas dans la neige. */
